@@ -1153,13 +1153,15 @@ function buildSidebar() {
     const button = event.target.closest("[data-verse]");
     if (!button) return;
     const passageId = `v${button.dataset.verse}`;
+    window.ReaderNotes?.setPassage(passageId);
+    const wasOpen = state.openPassages.has(passageId);
     state.openPassages.add(passageId);
     if (state.view === "document") {
       state.view = "reading";
       state.activeDocumentId = "";
       updateViewPresentation();
       renderReader();
-    } else if (state.view === "reading" && editingEnabled()) {
+    } else if (!wasOpen && ["reading", "comparison", "alignment", "editor"].includes(state.view)) {
       renderReader();
     }
     const card = document.querySelector(`#${passageId}`);
@@ -1736,17 +1738,25 @@ function sharedSpanFor(unit, units, sourceId) {
   return { ...group, numbers: members.map((other) => other.number), firstUnitId: members[0].id };
 }
 
-function focusedReadingNote(passage, sourceId, unit, tokenIds) {
-  if (state.focusedSentenceByPassage[passage.id] !== unit.id ||
-      !tokenIds.length || textEditFor(passage.id, sourceId) ||
-      Object.prototype.hasOwnProperty.call(unit.targetTexts || {}, sourceId)) return "";
-  const original = passage.sentenceUnits.find(row => row.id === unit.id);
+function sourceReadingEvidence(passage, sourceId, unit, tokenIds) {
+  if (!tokenIds.length || textEditFor(passage.id, sourceId) ||
+      Object.prototype.hasOwnProperty.call(unit.targetTexts || {}, sourceId)) return null;
+  const original = passage.sentenceUnits?.find(row => row.id === unit.id);
   const evidence = original?.targetProvenance?.[sourceId];
   const originalIds = original?.targetTokenIds?.[sourceId] || [];
-  if (!(evidence?.libraryDocumentId || evidence?.corpusWitnessId === sourceId) || !evidence.note || !["draft-source-reading", "partial-source-reading"].includes(evidence.reviewStatus) ||
-      originalIds.length !== tokenIds.length || !originalIds.every((id, i) => id === tokenIds[i])) return "";
-  return '<details class="reading-source-note"><summary>Alignment note</summary><p>' +
-    escapeHtml(evidence.note) + '</p></details>';
+  if (!(evidence?.libraryDocumentId || evidence?.corpusWitnessId === sourceId) ||
+      !evidence.note || !["draft-source-reading", "partial-source-reading"].includes(evidence.reviewStatus) ||
+      originalIds.length !== tokenIds.length || !originalIds.every((id, i) => id === tokenIds[i])) return null;
+  return evidence;
+}
+
+function focusedReadingNote(passage, sourceId, unit, tokenIds) {
+  if (state.focusedSentenceByPassage[passage.id] !== unit.id) return "";
+  const evidence = sourceReadingEvidence(passage, sourceId, unit, tokenIds);
+  return evidence
+    ? '<details class="reading-source-note"><summary>Alignment note</summary><p>' +
+      escapeHtml(evidence.note) + '</p></details>'
+    : "";
 }
 
 function readingSentenceList(passage, source, witness) {
@@ -2862,14 +2872,19 @@ function passageCard(passage) {
 
   return `
     <article id="${passage.id}" class="passage-card ${open ? "open" : ""} ${state.focusedSentenceByPassage[passage.id] ? "sentence-focus-active" : ""}">
-      <button class="passage-header" type="button">
-        <span class="passage-number">${passage.number}</span>
-        <span>
-          <span class="passage-title">${passage.label}</span>
-          <span class="root-preview">${escapeHtml(passage.root)}</span>
-        </span>
-        <span class="fold-icon" aria-hidden="true">+</span>
-      </button>
+      <div class="passage-heading">
+        <button class="passage-header" type="button">
+          <span class="passage-number">${passage.number}</span>
+          <span>
+            <span class="passage-title">${passage.label}</span>
+            <span class="root-preview">${escapeHtml(passage.root)}</span>
+          </span>
+          <span class="fold-icon" aria-hidden="true">+</span>
+        </button>
+        <button class="account-button passage-notes-button" type="button" data-passage-notes="${escapeAttribute(passage.id)}"
+          aria-controls="notesPanel" aria-expanded="${Boolean(window.ReaderNotes?.isOpenFor(passage.id))}"
+          aria-label="Notes for ${escapeAttribute(passage.label)}">Notes</button>
+      </div>
       <div class="passage-content">
         ${alignmentRibbon(passage)}
         ${wordAlignmentBar(passage)}
@@ -3793,6 +3808,7 @@ function renderReader() {
   reader.classList.toggle("analysis-active", state.view === "analysis");
   reader.classList.toggle("library-active", state.view === "library");
   reader.classList.toggle("document-active", state.view === "document");
+  window.ReaderNotes?.refresh();
   if (state.view === 'manuscripts') {
     window.Manuscripts.render(reader);
     return;
@@ -3830,7 +3846,10 @@ function renderReader() {
       const card = button.closest(".passage-card");
       if (!card) return;
       if (card.classList.contains("open")) state.openPassages.delete(card.id);
-      else state.openPassages.add(card.id);
+      else {
+        state.openPassages.add(card.id);
+        window.ReaderNotes?.setPassage(card.id);
+      }
       renderReader();
     });
   });
@@ -3899,6 +3918,7 @@ function renderReader() {
       const unitId = button.dataset.focusSentence;
       state.collapsedUnits.delete(unitId);
       state.focusedSentenceByPassage[passageId] = unitId;
+      window.ReaderNotes?.setPassage(passageId);
       selectedSourceRecords().forEach((source) => {
         state.openSourcePanels.add(`${passageId}:${source.id}`);
       });
@@ -4110,6 +4130,37 @@ async function loadAccessList() {
   }
 }
 
+function showNotesPassage(passageId, unitId, sourceId) {
+  const passage = passageById(passageId);
+  if (!passage) return;
+  state.view = "reading";
+  state.activeDocumentId = "";
+  state.activeAlignment = null;
+  state.openPassages.add(passageId);
+  const unit = unitId && phraseAlignments(passage).find((item) => item.id === unitId);
+  if (unit?.level === "sentence") {
+    state.focusedSentenceByPassage[passageId] = unit.id;
+    state.collapsedUnits.delete(unit.id);
+  } else {
+    delete state.focusedSentenceByPassage[passageId];
+  }
+  if (sourceById(sourceId)) {
+    state.selectedSources.add(sourceId);
+    state.openSourcePanels.add(`${passageId}:${sourceId}`);
+    const filter = [...document.querySelectorAll("#sourceFilters input")].find((input) => input.value === sourceId);
+    if (filter) filter.checked = true;
+  }
+  if (location.hash.startsWith("#manuscript=")) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  updateViewPresentation();
+  renderSummary();
+  renderReader();
+  const card = document.getElementById(passageId);
+  card?.querySelector(".passage-header")?.focus({preventScroll: true});
+  card?.scrollIntoView({block: "start"});
+}
+
 function updateViewPresentation() {
   const titles = {
     reading: "Parallel reading shell",
@@ -4315,6 +4366,7 @@ async function init() {
   renderSourceLedger();
   renderReader();
   bindControls();
+  window.ReaderNotes?.bind();
   window.Manuscripts?.restoreHash();
 }
 

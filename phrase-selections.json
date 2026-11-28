@@ -5293,6 +5293,1718 @@
           "coverage": "partial"
         }
       ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 4,
+      "clauses": [
+        {
+          "units": [
+            2
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The predicate is legible in the scan; the OCR damages the particle before the closing gloss.",
+          "start": "(作用は)成立すド一知らるべきなり。",
+          "end": "ゅめしやつがい"
+        },
+        {
+          "units": [
+            3
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The example begins after the small reading. OCR omits the final comparison ending and damages the wording for emission.",
+          "start": "夢に於て、二人のまぐあひ無くして",
+          "end": "是の如く",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            4
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The four factors and the conclusion form one span. The saved OCR has a duplicated kana at the column break.",
+          "start": "是の如く",
+          "end": "すべては 〔第四頃の中〕"
+        },
+        {
+          "units": [
+            5
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The printed comparison accompanies the short collective line, which appears first in the saved OCR.",
+          "start": "猶しまた地獄の如し。",
+          "end": "(すべては)成立すざ"
+        },
+        {
+          "units": [
+            6
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. Only the short printed collective phrase is selected.",
+          "start": "すべては 〔第四頃の中〕",
+          "end": "〔第四頃の中〕"
+        },
+        {
+          "units": [
+            9
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan.",
+          "start": "如何にして成立せるか。",
+          "end": "獄卒等を見るに於て、"
+        },
+        {
+          "units": [
+            10
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The two runs cover seeing and harm, excluding the small verse annotation between them.",
+          "parts": [
+            {
+              "start": "獄卒等を見るに於て、",
+              "end": "〔第四〕"
+            },
+            {
+              "start": "また彼等による追害に於て。",
+              "end": "謂く、恰も諸地獄に於て"
+            }
+          ]
+        },
+        {
+          "units": [
+            14
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The conclusion generalizes the four factors. The start of the connective is damaged in OCR.",
+          "start": "日くに餘處に於ても",
+          "end": "〔漢・有情〕",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            16
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan.",
+          "start": "不合理なるが故た",
+          "end": "何どなれば"
+        },
+        {
+          "units": [
+            17
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan.",
+          "start": "彼等は地獄人たるこざ",
+          "end": "和互に泊一害"
+        },
+        {
+          "units": [
+            18
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. Inazu supplies the reason before the clause denying the guards are hell-beings.",
+          "start": "何どなれば、かしこの苦",
+          "end": "〔獄卒等〕"
+        },
+        {
+          "units": [
+            19
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan.",
+          "start": "和互に泊一害",
+          "end": "また、等しき形態"
+        },
+        {
+          "units": [
+            20
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The continuation skips the small gloss specifying the inhabitants of hell.",
+          "parts": [
+            {
+              "start": "また、等しき形態",
+              "end": "〔地獄人〕"
+            },
+            {
+              "start": "怖あるこざなかるべし。",
+              "end": "また、鉞地"
+            }
+          ]
+        },
+        {
+          "units": [
+            21
+          ],
+          "note": "Inazu 1929, printed pp. 357–358 (PDF 15–16). Draft reading compared with the scan. The scan supports the burning iron ground and the final question; the OCR damages the character for iron.",
+          "start": "また、鉞地の灼熟",
+          "end": "〔間者〈0反或」ま獄卒を存恠者〕"
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 5,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "note": "Inazu 1929, printed pp. 358–359 (PDF 16–17). Draft correspondence checked against the scan. The heavenly half of the comparison survives. The following line on the hells is damaged in OCR.",
+          "start": "諸畜生の天上に生現するが如く",
+          "end": "也訳には共の汝ー",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            2
+          ],
+          "note": "Inazu 1929, printed pp. 358–359 (PDF 16–17). Draft correspondence checked against the scan. The printed preta denial and the reason are separated by a small location gloss. The OCR drops the first kana of the demonstrative.",
+          "parts": [
+            {
+              "start": "諸の餓鬼も爾ならす。",
+              "end": "〔地献〕"
+            },
+            {
+              "start": "しこの苦を覺受せざればなり。",
+              "end": "田日 一三卩"
+            }
+          ],
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            3
+          ],
+          "note": "Inazu 1929, printed pp. 358–359 (PDF 16–17). Draft correspondence checked against the scan.",
+          "start": "天に生現するざころの諸の畜生",
+          "end": "而して獄卒等は"
+        },
+        {
+          "units": [
+            4
+          ],
+          "note": "Inazu 1929, printed pp. 358–359 (PDF 16–17). Draft correspondence checked against the scan. The scan has 如く before the suffering clause. OCR damages this comparison.",
+          "start": "而して獄卒等は共の",
+          "end": "それ故に諸畜生の(地獄に)",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            5
+          ],
+          "note": "Inazu 1929, printed pp. 358–359 (PDF 16–17). Draft correspondence checked against the scan.",
+          "start": "それ故に諸畜生の(地獄に)",
+          "end": null
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 6,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "note": "Inazu 1929, printed pp. 359–360 (PDF 17–18). Draft correspondence checked against the scan. The two runs skip an OCR note number.",
+          "parts": [
+            {
+              "start": "若し彼等の業によって",
+              "end": "(三) 諸大種"
+            },
+            {
+              "start": "諸大種の生現あり、",
+              "end": "また斯く斯く"
+            }
+          ]
+        },
+        {
+          "units": [
+            2
+          ],
+          "note": "Inazu 1929, printed pp. 359–360 (PDF 17–18). Draft correspondence checked against the scan. The lines about transformation and consciousness omit the small explanatory gloss between them.",
+          "parts": [
+            {
+              "start": "また斯く斯く",
+              "end": "〔その轉變が〕"
+            },
+            {
+              "start": "何ぞ識にはされざるか",
+              "end": "識にこそ、かれ等の業"
+            }
+          ]
+        },
+        {
+          "units": [
+            3
+          ],
+          "note": "Inazu 1929, printed pp. 359–360 (PDF 17–18). Draft correspondence checked against the scan.",
+          "start": "識にこそ、かれ等の業",
+          "end": null
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 7,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "note": "Inazu 1929, printed p. 360 (PDF 18). Draft correspondence checked against the scan.",
+          "start": "業の熏習あるどは別なる處",
+          "end": "熏習のある處、共處にこそ果あれざ"
+        },
+        {
+          "units": [
+            2
+          ],
+          "note": "Inazu 1929, printed p. 360 (PDF 18). Draft correspondence checked against the scan. The small kana reading for the reason is outside the main-text spans.",
+          "parts": [
+            {
+              "start": "熏習のある處、共處にこそ果あれざ",
+              "end": "ゆえ 許されぬ"
+            },
+            {
+              "start": "許されぬは、そも何",
+              "end": "謂く・諸の地獄人の業"
+            }
+          ]
+        },
+        {
+          "units": [
+            3
+          ],
+          "note": "Inazu 1929, printed p. 360 (PDF 18). Draft correspondence checked against the scan. The small reference to the inhabitants of hell is an annotation within the sentence.",
+          "parts": [
+            {
+              "start": "謂く・諸の地獄人の業",
+              "end": "〔地獄人〕 の)轉"
+            },
+            {
+              "start": "の)轉髪ざあり",
+              "end": "而して熏習のある處"
+            }
+          ]
+        },
+        {
+          "units": [
+            4
+          ],
+          "note": "Inazu 1929, printed p. 360 (PDF 18). Draft correspondence checked against the scan.",
+          "start": "而して熏習のある處",
+          "end": "〔問者への反難〕"
+        },
+        {
+          "units": [
+            5
+          ],
+          "note": "Inazu 1929, printed p. 360 (PDF 18). Draft correspondence checked against the scan. The section heading is excluded.",
+          "start": "熏習の在らざる處",
+          "end": null
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 8,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "るどきは、色等の處の存在性",
+          "end": "此れ根據にあらす",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 360 (PDF 18). The saved clause carries the objection’s conclusion. Its final column has damaged OCR, including the speaker’s title."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "此れ根據にあらす",
+          "end": "(八)色等の處",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The rejoinder precedes the numbered verse. The small editorial heading is outside the main text."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "色等の處の存在性は 共れ",
+          "end": "密意の趣旨にて説かれしもの",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The two opening columns give the statement and the intended audience."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "密意の趣旨にて説かれしもの",
+          "end": "譬ふれば",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The matching columns express the hidden intention and the comparison with spontaneous birth."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "譬ふれば",
+          "end": "・・ルしより)っ",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The scan reads 心相續. The OCR preserves the sense of future continuity but damages the end of the clause."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "茲に存在者も我も有るこどなし",
+          "end": "「有因のもの」は「果」",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The verse quotation occupies two columns. The side gloss following 有因 is outside the selection."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "ど斯く佛語にあるが故なり",
+          "end": "色等の匯の存在性も亦寔の",
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The attribution follows the quotation and the interleaved gloss."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "色等の匯の存在性も亦寔の",
+          "end": null,
+          "note": "Inazu 1929, printed p. 361 (PDF 19). The final main columns explain the intended audience. The following question is saved at the beginning of Reader passage 9."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 9,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "それ自身の種子よりして",
+          "end": "〔種子さ似現〕〔表識〕",
+          "note": "Inazu 1929, printed pp. 361–362 (PDF 19–20). The verse begins on p. 361 and its second main column is on p. 362."
+        },
+        {
+          "units": [
+            2
+          ],
+          "parts": [
+            {
+              "start": "かの二つを、其れの",
+              "end": "〔限處色處〕"
+            },
+            {
+              "start": "二種の處ざして",
+              "end": "何の所意なりや"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The split omits the small label identifying the eye and visible-object bases."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "何の所意なりや",
+          "end": "〔右の頃は何の意味であるか",
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The main question precedes the small parenthetical explanation."
+        },
+        {
+          "units": [
+            4,
+            5
+          ],
+          "parts": [
+            {
+              "start": "色に似現するの表識は",
+              "end": "〔種子、、」似現〕"
+            },
+            {
+              "start": "(色に似現せる)",
+              "end": "〔喪ぼ一方でに似現であ〕"
+            },
+            {
+              "start": "この二 つを・かの表識に對して",
+              "end": "是の如く"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The eye and visible-object clauses, their order and the Buddha’s attribution are shown together. The separate glosses in the smaller script are omitted."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "是の如く",
+          "end": "其れは(成觸",
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The main text extends the account to touch and its own seed."
+        },
+        {
+          "units": [
+            7
+          ],
+          "parts": [
+            {
+              "start": "其れは(成觸",
+              "end": "「表報は一方でぼ似現であ0"
+            },
+            {
+              "start": "〕この二つを、彼の表識",
+              "end": "斯くて之か密意なり"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The runs omit the explanatory gloss. The scan continues the attribution with へるなり, which is absent from the saved OCR."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "斯くて之か密意なり",
+          "end": null,
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The concluding statement remains in this passage. The subsequent question is saved under Reader passage 10."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 10,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "驃にしては、實に",
+          "end": "第-がⅵ",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 362 (PDF 20). The preview of the question lies before the numbered verse. The opening words in the scan correspond to the saved noisy OCR."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "一双より六つの識は現行し",
+          "end": "而も一の見者",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The base line explicitly states six consciousnesses. The small note identifying the faculties and objects is excluded."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "而も一の見者",
+          "end": "、」ごゃう",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The range covers the negative examples and entry into personal selflessness. The subject labels outside the main print line are not selected."
+        },
+        {
+          "units": [
+            5,
+            6
+          ],
+          "start": "更に殊樣の敎説に",
+          "end": "こごゃう",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The alternative instruction and entry into dharma selflessness form one continuous Japanese reading."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "如何にして法無我性の得入ありや",
+          "end": "唯だ表識のみあって",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The main question follows the interleaved explanation."
+        },
+        {
+          "units": [
+            9
+          ],
+          "start": "唯だ表識のみあって",
+          "end": "ガ重に",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The saved main prose gives the appearance and the absence of dharmas with these characteristics."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "然らば・若しあらゆる意味にて法は",
+          "end": "法はあらゆ・る意味にて存在せすざ云ふ",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The OCR damages the name for representation in the middle of the objection. The printed text asks how the sole representation could be established."
+        },
+        {
+          "units": [
+            11
+          ],
+          "start": "法はあらゆ・る意味にて存在せすざ云ふ",
+          "end": "所分別の我についてなり",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 363 (PDF 21). The scan rejects an absolute absence as the meaning of gaining insight into dharma selflessness. The saved clause ending is damaged."
+        },
+        {
+          "units": [
+            12
+          ],
+          "start": "所分別の我についてなり",
+          "end": "〔ト",
+          "note": "Inazu 1929, printed p. 364 (PDF 22). The separate qualification refers to the imagined self."
+        },
+        {
+          "units": [
+            13
+          ],
+          "parts": [
+            {
+              "start": "諸のル夫によって分別せられたる",
+              "end": "〔把提されるもの〕"
+            },
+            {
+              "start": "能取〔把提するもの〕",
+              "end": "〔把提するもの〕"
+            },
+            {
+              "start": "等、 イシャヤ",
+              "end": "イシャヤ"
+            },
+            {
+              "start": "その所分別の我體について諸法の無我性あり",
+              "end": "〔他〕"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 364 (PDF 22). Smaller explanatory labels for subject and object stay outside the runs. The saved final clause corrupts part of the term for the Buddhas’ object or domain."
+        },
+        {
+          "units": [
+            15
+          ],
+          "parts": [
+            {
+              "start": "斯くて是の如 くに、唯だそれのみある表識",
+              "end": "〔一切諸法〕"
+            },
+            {
+              "start": "おこるなり。而して",
+              "end": "而して共れの存在性"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 364 (PDF 22). The two main-text ranges keep the conclusion and skip the intervening gloss labels."
+        },
+        {
+          "units": [
+            16
+          ],
+          "start": "而して共れの存在性を撥するが故には非",
+          "end": "「法無我、。は一切法",
+          "note": "Inazu 1929, printed p. 364 (PDF 22). The main clause distinguishes selflessness from denying existence."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 11,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "parts": [
+            {
+              "start": "境界〔對象界〕は極微に關して",
+              "end": "〔對象界〕は極微に關して"
+            },
+            {
+              "start": "は極微に關して",
+              "end": "〔極微の〕"
+            },
+            {
+              "start": "其の一つにも非す",
+              "end": "〔諸極微〕"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The small labels are omitted. The Japanese print negates both the one and the many; the ending of the second negative is missing from the saved OCR."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "また其れ等の聚和にも非す",
+          "end": "是れ何の所意なりや",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The verse denies an aggregation and gives the reason concerning one atom."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "是れ何の所意なりや",
+          "end": "ゲイソャ",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The stand-alone question introduces the prose explanation."
+        },
+        {
+          "units": [
+            4
+          ],
+          "parts": [
+            {
+              "start": "色等の諸表識に對して各々に境界象界〕たるべき",
+              "end": "匀をも"
+            },
+            {
+              "start": "一つの極微な",
+              "end": "るか、或は是れ數多"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The saved OCR includes the main candidate involving the Vaiśeṣika whole but damages the small gloss and surrounds it with line-order noise."
+        },
+        {
+          "units": [
+            5,
+            6
+          ],
+          "start": "るか、或は是れ數多",
+          "end": "ヴィシャヤ その中",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The separate-atoms and aggregate alternatives form a shared range in the saved text."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "その中、一つ(の極微)が",
+          "end": "また數多(の極微が境界",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The argument about the whole and its parts precedes the separate alternatives."
+        },
+        {
+          "units": [
+            8,
+            9
+          ],
+          "start": "また數多(の極微が境界",
+          "end": "〔對象界〕 ヴィシャヤ",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). Separate atoms and the inability to obtain them individually run together. The end of the saved clause is incomplete."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "また共れ等の聚和が境界",
+          "end": "何どなれば極微は單一",
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The aggregate is denied as the object. The preserved OCR includes a damaged small label."
+        },
+        {
+          "units": [
+            11
+          ],
+          "start": "何どなれば極微は單一",
+          "end": null,
+          "note": "Inazu 1929, printed p. 365 (PDF 23). The latter clause denies proof of the atom as a single entity. The question leads into the next saved passage."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 12,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "六つのものど、同時に結合する",
+          "end": "六つの方向に六つの極微",
+          "note": "Inazu 1929, printed pp. 365–366 (PDF 23–24). The principal verse continues over the page break and gives the six parts."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "六つの方向に六つの極微",
+          "end": "〔呻央の一徹に六分〕",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The main explanation ends before the small gloss concerning the central atom."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "一つの極微の場所たる)」ころ",
+          "end": "〔六後の〕",
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The scan says the same place cannot be the place of another atom. The saved final characters are damaged."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "六つのものゝ同一場所性",
+          "end": "總和は一極微の大いさ",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The root condition follows the line on non-coincidence."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "總和は一極微の大いさ",
+          "end": "若し一つの極微の場所",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The root consequence gives the aggregate one atom’s size."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "若し一つの極微の場所",
+          "end": "きは、一切の微",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The conditional supposition is given in full at the start of the prose."
+        },
+        {
+          "units": [
+            7
+          ],
+          "parts": [
+            {
+              "start": "きは、一切の微",
+              "end": "互に互を超過する"
+            },
+            {
+              "start": "期くては如何なる總和",
+              "end": null
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu 1929, printed p. 366 (PDF 24). The range brackets the main results on size and visibility. The intervening printed phrase has 互に互を超過する with a small note marker, while the Sanskrit states mutual non-excess. The saved final characters are incomplete."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 13,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "極微にして結合せざるどきに",
+          "end": "〔極微の〕 リこて",
+          "note": "Inazu 1929, printed pp. 366–367 (PDF 24–25). The saved condition survives. The intervening gloss and damaged remainder of the verse question are outside this partial link.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "註して謂ふ",
+          "end": "また「無部分性",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The prose explicitly supplies conjunction as the referent."
+        },
+        {
+          "units": [
+            3
+          ],
+          "parts": [
+            {
+              "start": "また「無部分性の故に",
+              "end": "〔極微の〕 其れの結合"
+            },
+            {
+              "start": "其れの結合は成立せす",
+              "end": "若し聚和も亦"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The small referent label is omitted. The final negative is damaged in the saved text. The scan expresses that lack of parts does not prove that conjunction fails.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "若し聚和も亦相互に結合せざるならば",
+          "end": "然らば「無部分性",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The supposition about the aggregates comes before the reply."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "然らば「無部分性の故に諸極徴",
+          "end": "何ざなれば、聚和",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The consequence concerns what can be inferred from lack of parts."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "何ざなれば、聚和の甬部分",
+          "end": "それ故に、極微",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The argument invokes aggregates having parts. The saved OCR damages the sentence ending.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "それ故に、極微の結合が",
+          "end": "極微は單一なる實體",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The translation places the condition on atomic conjunction before the conclusion."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "極微は單一なる實體",
+          "end": null,
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The conclusion on the atom as a single entity follows the alternatives."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 14,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "方向部分の差別あるどころ",
+          "end": "1三卩",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The numbered root excludes the later marginal labels."
+        },
+        {
+          "units": [
+            2
+          ],
+          "parts": [
+            {
+              "start": "一極微の東方の部分",
+              "end": "(三)"
+            },
+            {
+              "start": "ざきは如何にして彼の實體",
+              "end": "〔有・」輩"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The cited eastern and lower parts and the consequent question span two columns. The small note is omitted."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "或はまた、影障",
+          "end": "〔第十四甄の中〕",
+          "note": "Inazu 1929, printed p. 367 (PDF 25). The question on shadow and occlusion is a separate root segment."
+        },
+        {
+          "units": [
+            4
+          ],
+          "parts": [
+            {
+              "start": "若し一々の極徴",
+              "end": "0さう云ふこさ"
+            },
+            {
+              "start": "方に光あり他方に影",
+              "end": "であらう0"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The split skips the marginal note interleaved between the two portions of the lighting question."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "其の(極微)に取って",
+          "end": "また、若し方向部分",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The reason concerns a region that the light could not reach."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "また、若し方向部分",
+          "end": "何故ならば、一極微に取って",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The next question concerns obstruction of one atom by another."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "何故ならば、一極微に取って",
+          "end": "又障碍にして有らざる",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The answer concerns a part where another atom might arrive."
+        },
+        {
+          "units": [
+            8,
+            9
+          ],
+          "start": "又障碍にして有らざる",
+          "end": "何ぞ是の如",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The saved consequence and its explanation are shared across the two corresponding units."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "何ぞ是の如",
+          "end": "〔影さ障〕",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The objection attributes shadow and obstruction to the aggregate."
+        },
+        {
+          "units": [
+            11
+          ],
+          "start": "山豆に總茅",
+          "end": "若し總和は徹より",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The scanned question asks whether the aggregate differs from the atoms. OCR corrupts its beginning.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            12
+          ],
+          "parts": [
+            {
+              "start": "若し總和は徹より",
+              "end": "〔影ざ障〕"
+            },
+            {
+              "start": "彼の二つは共れに屬する",
+              "end": "〔第十四頌〕"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The print asks about the consequence when the aggregate is not distinct. The saved initial characters are damaged.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            13
+          ],
+          "parts": [
+            {
+              "start": ",石し總ー",
+              "end": "(五)"
+            },
+            {
+              "start": "さざるこざ成立し來る",
+              "end": "此のものは形相"
+            }
+          ],
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The two runs omit the inserted marker. OCR corrupts the clause opening.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            14
+          ],
+          "start": "此のものは形相の分別",
+          "end": "或は極微ど云ひ",
+          "note": "Inazu 1929, printed p. 368 (PDF 26). The commentary concludes with the imagined form."
+        },
+        {
+          "units": [
+            15,
+            16
+          ],
+          "start": "或は極微ど云ひ",
+          "end": "〔若純辟の和",
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The argument’s question and condition form one Japanese range. OCR damages the word for aggregation near its start.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            17
+          ],
+          "start": "然らは彼の(色等の)相",
+          "end": "〔舸色等の",
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The definition question precedes the small gloss."
+        },
+        {
+          "units": [
+            18
+          ],
+          "start": "眠等の境界匪象界たる",
+          "end": "此のこどこそ審議",
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The scan identifies the eye and other faculties. OCR damages the first character and gloss.",
+          "coverage": "partial"
+        },
+        {
+          "units": [
+            19
+          ],
+          "start": "此のこどこそ審議",
+          "end": "ヴィンS",
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The sentence introduces the matter to investigate."
+        },
+        {
+          "units": [
+            20
+          ],
+          "start": "靑黄等のものどして許さる",
+          "end": "そしてそれ故に",
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The question tests one versus multiple entities and names blue and yellow."
+        },
+        {
+          "units": [
+            21
+          ],
+          "start": "そしてそれ故に云何ぞ",
+          "end": null,
+          "note": "Inazu 1929, printed p. 369 (PDF 27). The brief reply question is saved at the end of passage 14. The following statement is outside this saved segment."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 15,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "單一なるざきは欠第行なし",
+          "end": "また間斷ある數多なる状態ざ",
+          "coverage": "partial",
+          "note": "Inazu printed p. 369. The opening two columns give successive motion and simultaneous grasping/non-grasping. Several characters are damaged in the saved OCR."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "また間斷ある數多なる状態ざ",
+          "end": "ヴィシャヤ",
+          "coverage": "partial",
+          "note": "Inazu printed p. 369. The next two columns pair the plurality of separated things with failure to see minute things. The OCR brackets and some letters are uncertain."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "若し今、眼の境界象界〕が間斷ある",
+          "end": "ち歩行オ-るこざなり0",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The saved span ends partway through the gloss on going because the following column begins inside the OCR-split word."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "一度び足を動かさば",
+          "end": "また、此の部分の把握ど",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The single step is the reason all movement would already have occurred. The last characters of this column are damaged."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "また、此の部分の把握ど",
+          "end": "何ざ なれば、把握ざ不把握ざ",
+          "note": "Inazu printed pp. 369–370. The edition contrasts apprehending this part and missing another part at once."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "何ざ なれば、把握ざ不把握ざ",
+          "end": "「一つの物",
+          "note": "Inazu printed pp. 369–370. The sentence gives the reason. The following marginal explanation is outside the selection."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "また、間斷あり數多なる象馬等のものゝ",
+          "end": "或は又〔間斷な:」",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The elephant and horse example, its explanation and the question of separation share one sentence. An OCR-flattened gloss on the two things is present."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "ど至られざるどのどころのものか",
+          "end": "また、微細なる水中諸生物",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The latter half of the alternative argument asks how it could be one and refers to the empty interval. The opening is fused with a sidenote."
+        },
+        {
+          "units": [
+            9
+          ],
+          "start": "また、微細なる水中諸生物",
+          "end": "若し、實體の別異は",
+          "note": "Inazu printed pp. 369–370. The prose gives the analogy of invisible aquatic creatures sharing the form and color of larger creatures."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "若し、實體の別異は",
+          "end": "ならば、然るざきは必す極微間",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The conditional clause is split across columns and ends before a damaged transition token."
+        },
+        {
+          "units": [
+            11,
+            12
+          ],
+          "start": "ならば、然るざきは必す極微間",
+          "end": "彼の(單一なる極微の)不成立なる",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The consequence about differences among atoms and the failure of the single atom occupy a continuous sequence. The OCR-split end of 成立 contains damage."
+        },
+        {
+          "units": [
+            13
+          ],
+          "start": "彼の(單一なる極微の)不成立なる",
+          "end": "〔色等の颱の存在性か非存在性か〕",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 369–370. The two conclusions are successive. The first conclusion is disrupted by an OCR-flattened gloss."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 16,
+      "clauses": [
+        {
+          "units": [
+            2
+          ],
+          "start": "境〔對象〕無くしても亦(成立す)",
+          "end": "〔直證小認〕",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The source states that occurrence without an object has been shown before. The OCR badly damages its last words."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "また其れの(おこる)共の」",
+          "end": "かの境〔對象〕は見らるゝこざなし",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The temporal clause survives with a damaged OCR ending. The first root clause remains unassigned."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "かの境〔對象〕は見らるゝこざなし",
+          "end": "而して「之は私に取って",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The object is not seen then. The next column asks in what way it could be direct perception."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "而して「之は私に取って",
+          "end": "實に識による分析ある炉故に",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The Japanese prose repeats the timing and the unseen object. OCR interleaves an object gloss with the sentence."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "實に識による分析ある炉故に",
+          "end": "斯くて如何にして共れの直性は",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The two grounds concern mental discernment and cessation of visual consciousness. The OCR drops the expected wording for mental consciousness."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "斯くて如何にして共れの直性は",
+          "end": "ヴ1シャヤ",
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. The question concludes the argument. OCR drops the middle characters of the term for directness."
+        },
+        {
+          "units": [
+            8,
+            9
+          ],
+          "coverage": "partial",
+          "note": "Inazu printed p. 371. Momentariness and the cessation of color and taste form one continuous sentence. The last word crosses an interleaved annotation.",
+          "parts": [
+            {
+              "start": "血も特に境界〔對象界〕にして刹那的なりせば",
+              "end": "0それ故さう去ふ境界こ帆"
+            },
+            {
+              "start": "滅せり〔ての直證性",
+              "end": "〔ての直證性"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 17,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "恰も彼れに似現する表識の如しざ説かる",
+          "end": "アルトハ アルトハ こ屬する",
+          "note": "Inazu printed pp. 372–373. The first numbered root column says representation appears like the object."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "こ屬する表識が境〔對象〕に似現して",
+          "end": "その如 くに記憶は",
+          "coverage": "partial",
+          "note": "Inazu printed p. 372. The analogy explicitly says visual representation arises in the appearance of the object. The first words are lost in the saved OCR. The Japanese proceeds to mention memory, which is outside this span."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "己憶は其れよりあり",
+          "end": "〔第十七の中〕",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 372–373. The short root tail states that memory comes from this. The first character of memory is corrupted in the OCR."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "共の表識よりして",
+          "end": "ヴィソャヤ 第十ニ節",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 372–373. The prose connects representation resembling an object with memory. A side gloss flattened into OCR interrupts the ending."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "恰も夢に於て表識が實在せざる",
+          "end": "も(實には)爾るにド",
+          "coverage": "partial",
+          "note": "Inazu printed p. 372. If waking were the same as dreaming, people would understand the object's nonexistence on their own. Some letters in the first and last columns are damaged in the OCR."
+        },
+        {
+          "units": [
+            9
+          ],
+          "start": "夢に於ける視覺の境界象界〕の非實在を",
+          "end": "〔第十七頃〕",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 372–373. The next printed root fragment says the unawakened do not recognize the dream object's nonexistence. The OCR loses part of an object gloss."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "是の如く、虚妄なる分別の反覆熏習の眠り",
+          "end": "さに非すして、彼の(分別)",
+          "coverage": "partial",
+          "note": "Inazu printed p. 373. The analogy is framed here through the awakened person's recognition of nonexistence. The Sanskrit emphasizes the unawakened. The OCR also interleaves the object label and gloss."
+        },
+        {
+          "units": [
+            11,
+            12
+          ],
+          "start": "さに非すして、彼の(分別)",
+          "end": "此のこささは眠れる者",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 372–373. The attainment and its realization run together in Japanese. OCR interleaves an object label before the conclusion."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 18,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "相互の影響によって",
+          "end": "(五) (六)",
+          "note": "Inazu printed pp. 373–374. The printed root states mutual influence and reciprocal determination."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "、相互の表(",
+          "end": "交互ざは",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 373–374. The explanation applies reciprocal determination to all beings under mutual influence. The OCR damages the split lines."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "交互ざは",
+          "end": "それ故に、他の相績上",
+          "note": "Inazu printed pp. 373–374. The Japanese gloss explains reciprocal as exchange in turn."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "それ故に、他の相績上",
+          "end": "第十四節",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 373–374. The sentence contrasts another continuum's representation with arising from a particular external object. A change in the written form of continuum is OCR damage."
+        },
+        {
+          "units": [
+            5,
+            6
+          ],
+          "start": "若し、恰も夢に於て表識が無境的",
+          "end": "夢に於ては、いは睡眠によって",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 373–374. The comparison between dreaming and waking leads to a question about unequal results. Some connective words and a gloss are damaged."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "夢に於ては、いは睡眠によって",
+          "end": "〔第十八頃〕",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 373–374. The printed root says the mind is impaired by sleep. The OCR mangles the characters for mind and the end of the first sentence."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "に、是のこ、、」が理山にして",
+          "end": "〔覺の行爲の果の不等なるぼ境の實",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 373–374. This reason is contrasted with the object's existence. OCR damages the opening and several words before the side note."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 19,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "parts": [
+            {
+              "start": "死は、他人の特殊表識よりして",
+              "end": "(三) 髪異作用の"
+            },
+            {
+              "start": "髪異作用の(おこるによる)。譬へば",
+              "end": "諸人の憶念喪失等が"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. The root explains death by an alteration caused by another's particular representation. The runs avoid the isolated footnote and retain the printed comparison cue."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "諸人の憶念喪失等が",
+          "end": "(四) 調く",
+          "note": "Inazu printed p. 375. The root gives loss of memory due to the power of spirits' minds."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "譬ふれば鬼艸等の意の力によるが故に諸人",
+          "end": "又溿者の意の力による",
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. The prose names memory loss, dreams and possession. The OCR damages some characters for those alterations."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "又溿者の意の力による",
+          "end": "譬ふ (五)",
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. The second mind-power example begins here. The sage's designation is corrupted in the OCR."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "れは大迦旃延の心願",
+          "end": "又アーラ=ャカ仙人",
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. Sāraṇa's dream responds to Mahākātyāyana's intention. The start of the sentence is separated by the OCR-flattened footnote."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "又アーラ=ャカ仙人",
+          "end": "ⅱくに、奩もその加くに",
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. The next example names Vemacitra. OCR corrupts the ascetic's name and the line breaks around the note."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "奩もその加くに、他人の特殊表識",
+          "coverage": "partial",
+          "note": "Inazu printed p. 375. The conclusion explains interruption of the life faculty and continuum. Several words are damaged in the OCR."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 20,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "或はまた、グングカ森林の空しさは",
+          "end": "〔漢、有情〕 若し他人",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The forest's desolation and the seers' anger share the root question. The OCR misreads the forest name."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "若し他人の特殊表識の影響によるが故に",
+          "end": "一並の句は",
+          "note": "Inazu printed pp. 375–376. The commentary gives the condition that would make the question arise. The lengthy side note begins separately."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "謂く〔第〕、意の處罰",
+          "end": "『長者よ汝聞きたるや",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The Buddha asks Upāli to demonstrate the gravity of mental action. A small gloss intervenes in the OCR."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "『長者よ汝聞きたるや",
+          "end": "被れによっ",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The question names the three desolate forests. Several place names and a side label are damaged in the OCR."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "被れによっ",
+          "end": "『御身ゴータ",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The brief answer cue crosses a line break, and one character in the OCR is damaged."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "『御身ゴータ",
+          "end": "「仙既の意置によ",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The reply names the seers' anger. The address to Gautama is damaged in OCR."
+        },
+        {
+          "units": [
+            7
+          ],
+          "parts": [
+            {
+              "start": "或はまた意の虎罰の大罪なるこざが",
+              "end": "〔共の業〕"
+            },
+            {
+              "start": "如何にして其れによって成立せん",
+              "end": "〔第十九頃〕"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The root asks how this would establish the gravity of a mental act. The runs exclude the side gloss about its action."
+        },
+        {
+          "units": [
+            9
+          ],
+          "start": "彼れを愛敬せる超人間的なる者共によって",
+          "end": "若し斯くの如くに分別せ",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The proposed explanation attributes the deaths to nonhuman agents. Several OCR letters for location and anger are damaged."
+        },
+        {
+          "units": [
+            10
+          ],
+          "start": "によって、意の罸が身語",
+          "end": "唯だ彼れの意憤によって",
+          "coverage": "partial",
+          "note": "Inazu printed p. 376. The question compares mental, bodily and verbal action. This partial span begins after the damaged condition and retains the end of the printed question."
+        },
+        {
+          "units": [
+            11
+          ],
+          "start": "唯だ彼れの意憤によって",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 375–376. The answer depends on the deaths occurring through the seers' anger alone. The OCR damages a few words but the printed conclusion is clear."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 21,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "諸の他心通人の智が",
+          "end": "恰も自心名の如く",
+          "note": "Inazu printed p. 377. The numbered root asks how the other-mind knower's cognition misses reality."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "恰も自心名の如く",
+          "end": "其れ〔自心智〕",
+          "coverage": "partial",
+          "note": "Inazu printed p. 377. The answer compares it with one's own mind cognition. OCR misreads the character for knowledge."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "其れ〔自心智〕",
+          "end": "(三) 不可知の故なり",
+          "note": "Inazu printed p. 377. The next question asks why one's own mind cognition is also inaccurate."
+        },
+        {
+          "units": [
+            4
+          ],
+          "parts": [
+            {
+              "start": "不可知の故なり",
+              "end": "ヴィシャヤ"
+            },
+            {
+              "start": "恰も佛の境界〔象界〕の如し",
+              "end": "ゴ1・チャフ"
+            }
+          ],
+          "coverage": "partial",
+          "note": "Inazu printed p. 377. The two printed clauses give unknowability and the Buddha's domain. The runs skip the standalone visaya label. The OCR loses a character of the object gloss."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "人も諸佛の境界が不可説の我體",
+          "end": "その如くに、共れは不可知なる",
+          "coverage": "partial",
+          "note": "Inazu printed p. 377. The analogy gives the Buddha's domain as ineffable in its own nature. The initial character is damaged."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "その如くに、共れは不可知なる",
+          "end": "〔決定すべき問の種別が",
+          "coverage": "partial",
+          "note": "Inazu printed p. 377. The prose treats both forms of cognition as inaccurate, and names the retained subject-object discrimination. OCR flattens explanatory glosses into the paragraph."
+        }
+      ]
+    },
+    {
+      "sourceId": "jpn_inazu_1929",
+      "passage": 22,
+      "clauses": [
+        {
+          "units": [
+            1
+          ],
+          "start": "宅によ、自の能の限りなり",
+          "end": "〔證明〕 されご、一切",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. This partial span preserves the phrase about the author's powers. The OCR fuses the first clause with its damaged verse number."
+        },
+        {
+          "units": [
+            2
+          ],
+          "start": "されご、一切の仕方に作さるゝ其れは",
+          "end": "されご一切種類になす",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The limits of reflection correspond to the second root clause. The OCR is especially damaged at the end."
+        },
+        {
+          "units": [
+            3
+          ],
+          "start": "されご一切種類になす",
+          "end": "〔漢、尋思〕",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The explanation describes the scope beyond the author's abilities. The boundary excludes the footnote but loses a damaged final syllable."
+        },
+        {
+          "units": [
+            4
+          ],
+          "start": "反省の境界に非ざるが故な",
+          "end": "絜らば一切の仕方にてする",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The short reason says it lies outside the domain of reflection. The OCR damages the end."
+        },
+        {
+          "units": [
+            5
+          ],
+          "start": "絜らば一切の仕方にてする",
+          "end": "ゴ:・チャラ 佛の境界なり",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The prose question asks whose domain that is. The OCR flattens two notes into the question."
+        },
+        {
+          "units": [
+            6
+          ],
+          "start": "佛の境界なり0",
+          "end": "〔第一一十一一頃〕",
+          "note": "Inazu printed pp. 377–378. The printed root answers that it is the Buddha's domain."
+        },
+        {
+          "units": [
+            7
+          ],
+          "start": "謂く、一切種になす其れ明〕は",
+          "end": "斯くて二十の唯表識成就論あり",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The closing commentary explains all modes and the lack of obstruction in knowing the knowable. OCR severely damages the reason's ending."
+        },
+        {
+          "units": [
+            8
+          ],
+          "start": "斯くて二十の唯表識成就論あり",
+          "end": "是れ大市阯現の作なり",
+          "note": "Inazu printed pp. 377–378. The printed colophon gives the title."
+        },
+        {
+          "units": [
+            9
+          ],
+          "start": "是れ大市阯現の作なり",
+          "coverage": "partial",
+          "note": "Inazu printed pp. 377–378. The printed attribution reads 大師世親. The saved OCR misreads 師世親 and has been left intact."
+        }
+      ]
     }
   ]
 }

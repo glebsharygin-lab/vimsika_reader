@@ -3864,20 +3864,6 @@ mark {
 .ms-image canvas { filter:brightness(var(--ms-brightness,1)) contrast(var(--ms-contrast,1)); }
 
 /* Verpoorten reference in the Lexicon and token inspector */
-.dictionary-reader {
-  margin-top: 0.65rem;
-}
-
-.dictionary-reader summary {
-  cursor: pointer;
-}
-
-.dictionary-reader iframe {
-  width: 100%;
-  height: min(70vh, 48rem);
-  margin-top: 0.5rem;
-  border: 1px solid var(--line);
-}
 .dictionary-reference p {
   margin: 0.4rem 0;
 }
@@ -3915,4 +3901,240 @@ mark {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 0.17em;
+}
+
+.dictionary-entry-link {
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+  cursor: pointer;
+}
+.dictionary-native-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+
+.verpoorten-dialog {
+  width: min(68rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.verpoorten-dialog::backdrop { background: rgb(23 22 20 / 62%); }
+.dictionary-dialog-header,
+.dictionary-toolbar,
+.dictionary-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.dictionary-dialog-header h2,
+.dictionary-dialog-header p { margin: 0 0 0.3rem; }
+.dictionary-toolbar { flex-wrap: wrap; margin: 0.65rem 0; }
+.dictionary-toolbar form,
+.dictionary-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+}
+.dictionary-toolbar label { display: grid; gap: 0.25rem; font-size: 0.875rem; }
+.dictionary-toolbar input:not([type="file"]),
+.dictionary-toolbar select,
+.dictionary-toolbar button,
+.dictionary-pager button {
+  min-height: 2.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.3rem;
+  color: inherit;
+  background: transparent;
+  padding: 0.35rem 0.5rem;
+}
+.dictionary-layout {
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.4fr);
+  border: 1px solid var(--line);
+  height: clamp(14rem, 53dvh, 40rem);
+}
+.dictionary-results,
+.dictionary-article { overflow: auto; }
+.dictionary-results { border-right: 1px solid var(--line); }
+.dictionary-results button {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.dictionary-results button[aria-pressed="true"] { background: rgb(133 78 35 / 14%); font-weight: 700; }
+.dictionary-article { padding: 0.85rem 1rem; }
+.dictionary-article h3 { margin: 0 0 0.3rem; overflow-wrap: anywhere; }
+.dictionary-definition { margin-top: 0.7rem; white-space: pre-wrap; line-height: 1.55; overflow-wrap: anywhere; }
+.dictionary-pager { align-items: center; justify-content: center; margin-top: 0.65rem; }
+.dictionary-status { min-height: 1.1rem; margin: 0.4rem 0; }
+@media (max-width: 640px) {
+  .verpoorten-dialog { padding: 0.7rem; }
+  .dictionary-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 35% 65%; }
+  .dictionary-results { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+
+/* The notes panel shares the reading area and scrolls independently. */
+:root {
+  --reader-notes-width: clamp(19rem, 27vw, 24rem);
+}
+
+.reader-notes[hidden] { display: none; }
+
+.reader-notes {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 32;
+  width: var(--reader-notes-width);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.reader-notes-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 15px 16px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.reader-notes-heading, .reader-notes-kinds, .reader-notes-filters {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.reader-notes-heading { justify-content: space-between; }
+
+.reader-notes-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.reader-notes-kinds { margin: 10px 0 8px; }
+
+.reader-notes-kinds [aria-pressed="true"],
+#notesToggle[aria-expanded="true"],
+.passage-notes-button[aria-expanded="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.reader-notes-filters select,
+.reader-notes-filters input,
+.reader-notes textarea {
+  min-width: 0;
+  padding: 7px;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.reader-notes-filters input { flex: 1; width: 0; }
+
+.reader-notes-context {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.reader-notes-content { padding: 12px 16px 18px; }
+
+.reader-notes textarea {
+  width: 100%;
+  min-height: 6rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.reader-note {
+  margin-bottom: 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.reader-note summary {
+  padding: 8px 9px;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+
+.reader-note summary small {
+  display: block;
+  margin: 3px 0 0 13px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.reader-note-body { padding: 0 10px 10px; }
+
+.reader-note-body p {
+  margin: 3px 0 8px;
+  white-space: pre-wrap;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.reader-notes-empty { color: var(--muted); font-size: 0.84rem; margin: 0; }
+
+.passage-heading { display: flex; align-items: flex-start; }
+.passage-heading .passage-header { flex: 1; min-width: 0; }
+.passage-notes-button { margin: 15px 12px 0 0; }
+
+.topbar-actions, .view-switch { flex-wrap: wrap; }
+
+@media (min-width: 1121px) {
+  .notes-panel-open .workspace { margin-right: var(--reader-notes-width); }
+  .notes-panel-open .topbar { flex-wrap: wrap; }
+}
+
+@media (max-width: 1120px) {
+  .reader-notes {
+    inset: auto 0 0;
+    width: 100%;
+    height: 46dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 24px rgba(50, 43, 32, 0.14);
+  }
+  .notes-panel-open .workspace { padding-bottom: calc(46dvh + 24px); }
+}
+
+@media (max-height: 500px) {
+  .reader-notes-header { position: static; }
+}
+
+@media print {
+  .reader-notes, .passage-notes-button, #notesToggle { display: none; }
+  .notes-panel-open .workspace { margin-right: 0; padding-bottom: 0; }
 }

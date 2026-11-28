@@ -134,6 +134,8 @@ function verpoortenTokenReference(sourceId, surface, resolved) {
   // The corpus glossary groups cittamātra under citta, but Verpoorten has its own entry.
   const compoundLemma = /^cittamātra[ṃm]$/u.test(verpoortenKey(surface)) ? "cittamātra" : "";
   const candidates = [resolved.editorial?.lemma, compoundLemma, surface, glossaryLemma, matchedForm].filter(Boolean);
+  const native = window.VIMSIKA_VERPOORTEN.exact(candidates);
+  if (native.length) return { term: native[0].headword, native, entries: [] };
   for (const form of candidates) {
     const entries = VERPOORTEN_BY_KEY.get(verpoortenKey(form));
     if (entries) return { term: form, entries };
@@ -182,35 +184,39 @@ function verpoortenTokenCard(sourceId, surface, resolved) {
   const reference = verpoortenTokenReference(sourceId, surface, resolved);
   if (!reference || !/\p{L}/u.test(reference.term)) return "";
   return '<div class="dictionary-token"><strong>Verpoorten 2025 · Primary lexical reference</strong>' +
-    (reference.entries.length
-      ? verpoortenLinks(reference.entries)
-      : verpoortenPdfLink(reference.term, "Search the publisher’s dictionary")) +
+    (reference.native?.length
+      ? '<div class="dictionary-native-links">' + reference.native.map(window.VIMSIKA_VERPOORTEN.entryLink).join("") + '</div>'
+      : window.VIMSIKA_VERPOORTEN.opener(reference.term, "Look up in dictionary")) +
     '</div>';
 }
 
 function verpoortenLexiconCard(record, resolved) {
   const query = state.analysisQuery;
   const reference = record && verpoortenTokenReference(record.sourceId, record.token.text, resolved);
-  const entries = query ? verpoortenSearch(query) : reference?.entries || [];
+  const book = window.VIMSIKA_VERPOORTEN;
+  const fullEdition = book.isLoaded();
+  const native = query && fullEdition ? book.find(query, true) : reference?.native || [];
+  const entries = query && !fullEdition ? verpoortenSearch(query) : reference?.entries || [];
   const limit = 12;
-  const firstPage = entries[0]?.[1][0];
-  const previewUrl = firstPage
-    ? VERPOORTEN_PDF_URL + "#page=" + firstPage
-    : verpoortenPdfUrl(query || reference?.term);
+  const count = fullEdition ? native.length : entries.length;
   return '<section class="analysis-card dictionary-reference" aria-label="Primary lexical reference">' +
     '<div class="analysis-card-heading"><div><p class="eyebrow">Primary lexical reference</p>' +
     '<h3>Verpoorten 2025</h3></div></div>' +
     '<p><cite>' + escapeHtml(VERPOORTEN_TITLE) +
     '</cite> · Sanskrit, French and English · University of Strasbourg</p>' +
-    (entries.length ? verpoortenLinks(entries.slice(0, limit)) : "") +
-    (query && !entries.length ? '<p>No indexed Viṃśikā headwords match this search.</p>' : "") +
-    (entries.length > limit ? '<p>Showing ' + limit + ' of ' + entries.length + ' indexed headwords. Enter more letters to narrow the search.</p>' : "") +
+    (native.length
+      ? '<div class="dictionary-native-links">' + native.slice(0, limit).map(book.entryLink).join("") + '</div>'
+      : entries.length ? verpoortenLinks(entries.slice(0, limit)) : "") +
+    (query && !count ? '<p>' + (fullEdition ? "No matching dictionary entries." : "Open the dictionary to search the complete edition.") + '</p>' : "") +
+    (count > limit ? '<p>Showing ' + limit + ' of ' + count.toLocaleString() + ' matches.</p>' : "") +
     '<p class="dictionary-actions">' +
-    verpoortenPdfLink("", "Open full dictionary (PDF)") +
+    book.opener(query || reference?.term, "Open dictionary") +
+    (query || reference?.term
+      ? ' · ' + window.VIMSIKA_VERPOORTEN.opener("", "Browse all entries") : "") +
+    ' · ' + verpoortenPdfLink("", "Official PDF") +
     (query || (reference?.term && /\p{L}/u.test(reference.term))
       ? ' · ' + verpoortenPdfLink(query || reference.term, "Search the full dictionary") : "") +
-    '</p><details class="dictionary-reader" data-verpoorten-preview="' + analysisAttribute(previewUrl) + '">' +
-    '<summary>Read the publisher PDF here</summary></details></section>';
+    '</p></section>';
 }
 
 function glossaryEntries() {
@@ -1334,15 +1340,6 @@ function setAnalysisStatus(reader, message, error = false) {
 }
 
 function bindAnalysisControls(reader) {
-  const preview = reader.querySelector("[data-verpoorten-preview]");
-  preview?.addEventListener("toggle", () => {
-    if (!preview.open || preview.querySelector("iframe")) return;
-    const frame = document.createElement("iframe");
-    frame.title = "Verpoorten dictionary · University of Strasbourg PDF";
-    frame.referrerPolicy = "no-referrer";
-    frame.src = preview.dataset.verpoortenPreview;
-    preview.append(frame);
-  });
   reader.querySelectorAll("[data-analysis-tab]").forEach((button) => {
     button.addEventListener("click", () => {
       state.analysisTab = button.dataset.analysisTab;

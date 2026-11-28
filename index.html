@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Viṃśikā · Parallel Text Laboratory</title>
-  <link rel="stylesheet" href="styles.css?v=0.37.0-draft">
+  <link rel="stylesheet" href="styles.css?v=0.38.0-draft">
 </head>
 <body>
   <div class="app-shell">
@@ -88,6 +88,8 @@
             <span aria-hidden="true">✎</span>
             <span data-editor-toggle-label>Edit text & annotations</span>
           </button>
+          <button class="account-button" type="button" data-verpoorten-open="">Dictionary</button>
+          <button id="notesToggle" class="account-button" type="button" aria-controls="notesPanel" aria-expanded="false">Notes</button>
           <div class="view-switch" role="group" aria-label="View mode">
             <button class="view-button active" data-view="reading" type="button">Reading</button>
             <button class="view-button" data-view="comparison" type="button">Comparison</button>
@@ -105,6 +107,31 @@
       <section id="reader" class="reader"></section>
     </main>
   </div>
+
+  <aside id="notesPanel" class="reader-notes" aria-labelledby="notesTitle" hidden>
+    <header class="reader-notes-header">
+      <div class="reader-notes-heading">
+        <h2 id="notesTitle">Notes &amp; comments</h2>
+        <button id="notesClose" class="icon-button" type="button" aria-label="Close notes">×</button>
+      </div>
+      <div id="notesKinds" class="reader-notes-kinds" role="group" aria-label="Note type">
+        <button class="account-button" type="button" data-note-kind="alignment" aria-pressed="true">Alignment</button>
+        <button class="account-button" type="button" data-note-kind="source" aria-pressed="false">Sources</button>
+        <button class="account-button" type="button" data-note-kind="personal" aria-pressed="false">My notes</button>
+      </div>
+      <div class="reader-notes-filters">
+        <label class="visually-hidden" for="notesScope">Passage scope</label>
+        <select id="notesScope">
+          <option value="passage">This passage</option>
+          <option value="all">All passages</option>
+        </select>
+        <label class="visually-hidden" for="notesSearch">Search notes</label>
+        <input id="notesSearch" type="search" placeholder="Search notes">
+      </div>
+      <p id="notesContext" class="reader-notes-context" aria-live="polite"></p>
+    </header>
+    <div id="notesContent" class="reader-notes-content"></div>
+  </aside>
 
   <dialog id="sourcesDialog" class="sources-dialog">
     <div class="dialog-heading">
@@ -155,11 +182,13 @@
   <script src="lexicon.js?v=0.29.0"></script>
   <script src="lexicon-corpus.js?v=0.29.0"></script>
   <script src="verpoorten-index.js?v=0.37.0-draft"></script>
-  <script src="analysis.js?v=0.37.0-draft"></script>
+  <script src="analysis.js?v=0.37.1-draft"></script>
+  <script src="verpoorten-dictionary.js?v=0.37.2-draft"></script>
   <script src="researched-translations.js?v=0.29.0"></script>
-  <script src="witness-integration.js?v=0.37.0-draft"></script>
+  <script src="witness-integration.js?v=0.38.4-draft"></script>
   <script src="translation-library.js?v=0.36.12-draft"></script>
   <script src="manuscripts.js?v=0.36.0-draft"></script>
-  <script src="app.js?v=0.37.0-draft"></script>
+  <script src="reader-notes.js?v=0.38.0-draft"></script>
+  <script src="app.js?v=0.38.4-draft"></script>
 </body>
 </html>

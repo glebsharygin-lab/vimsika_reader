@@ -66,28 +66,12 @@ const root = path.resolve(__dirname,'..');
     await citta.click();
     const dictionaryToken = page.locator('.lexical-popover .dictionary-token');
     assert.match(await dictionaryToken.innerText(), /Verpoorten 2025/);
-    assert.match(await dictionaryToken.getByRole('link', {name:'cittamātra, printed page 237'}).getAttribute('href'), /#page=242$/);
-    assert.ok(await page.locator('.lexical-popover .lexical-details').isVisible());
-    await page.locator('[data-open-lexical-analysis]').click();
-    const dictionary = page.getByRole('region', {name:'Primary lexical reference'});
-    assert.match(await dictionary.innerText(), /University of Strasbourg/);
-    const preview = dictionary.locator('[data-verpoorten-preview]');
-    assert.equal(await preview.locator('iframe').count(), 0);
-    await preview.locator('summary').click();
-    assert.match(await preview.locator('iframe').getAttribute('src'), /#page=242$/);
-    const query = page.locator('[data-analysis-query]');
-    for (const form of ['vijnapti','विज्ञप्ति']) {
-      await query.fill(form);
-      await query.press('Enter');
-      assert.match(await dictionary.getByRole('link', {name:'vijñapti, printed page 697'}).getAttribute('href'), /#page=702$/);
-    }
-    await query.fill('unknown-viṃśikā-headword');
-    await query.press('Enter');
-    assert.match(await dictionary.innerText(), /No indexed Viṃśikā headwords/);
-    assert.match(await dictionary.getByRole('link', {name:'Search the full dictionary'}).getAttribute('href'), /#search=/);
-    assert.match(await dictionary.getByRole('link', {name:'Open full dictionary (PDF)'}).getAttribute('href'), /Verpoorten\.pdf$/);
-    await page.locator('[data-clear-analysis-search]').click();
-    console.log('PASS: Verpoorten lookup, printed and PDF locators, search in Latin and Devanagari, and full-edition fallback.');
+    await dictionaryToken.getByRole('button', {name:'Look up in dictionary'}).click();
+    const dictionary = page.getByRole('dialog', {name:'Verpoorten dictionary'});
+    assert.equal(await dictionary.getByRole('searchbox').inputValue(), 'cittamātra');
+    assert.ok(await dictionary.locator('[data-dictionary-file]').isVisible());
+    await dictionary.getByRole('button', {name:'Close dictionary'}).click();
+    await page.locator('[data-close-lexical-popover]').click();
 
     // Exercise lookup on the newly linked passages, beyond the opening verse.
     for(const [sid,numbers,unitNumbers] of [
@@ -189,7 +173,22 @@ const root = path.resolve(__dirname,'..');
         delete state.focusedSentenceByPassage[passage.id];
       }
     });
-    for (const [passageId, rootCells] of [['v2',2],['v3',4]]) {
+    await page.evaluate(() => {
+      const p = passageById('v9'), source = sourceById('jpn_inazu_1929');
+      const [first, second] = phraseAlignments(p).filter(row => ['9.4','9.5'].includes(row.number));
+      const firstIds = first.targetTokenIds[source.id];
+      if (!firstIds?.length || JSON.stringify(firstIds) !== JSON.stringify(second.targetTokenIds[source.id])) {
+        throw Error('Japanese 9.4–5 shared source span is missing');
+      }
+      const parser = new DOMParser();
+      const continuation = parser.parseFromString(phraseRow(second,p,[source],'1fr 3fr',0),'text/html');
+      if (continuation.querySelector('[data-token-id]') ||
+          !continuation.body.textContent.includes('Included in 9.4')) {
+        throw Error('Comparison duplicated the Japanese 9.4–5 span');
+      }
+    });
+    for (const [passageId, rootCells] of [['v1',2],['v2',2],['v3',4],['v4',4],['v5',1],['v6',2],['v7',1],['v8',2],['v9',2],['v10',2],['v11',2],['v12',3],['v13',2],['v14',3],
+      ['v15',2],['v16',3],['v17',3],['v18',2],['v19',2],['v20',2],['v21',3],['v22',3]]) {
       const englishCoverage = await page.evaluate(({passageId, rootCells}) => {
         const mappings = window.DOCUMENT_WITNESS_INTEGRATION.corpusPhraseMappings;
         const passage = passageById(passageId);
@@ -221,11 +220,89 @@ const root = path.resolve(__dirname,'..');
       },{passageId,rootCells});
       console.log('English side-by-side test',JSON.stringify(englishCoverage));
     }
+    await page.evaluate(() => {
+      const japanese = 'jpn_inazu_1929';
+      const row = (passage, number) => phraseAlignments(passageById(passage)).find(unit => unit.number === number);
+      if (row('v16','16.1').targetTokenIds[japanese]?.length) throw Error('Uncertain Japanese 16.1 was assigned');
+      const split = row('v21','21.4');
+      const spanText = alignmentTargetText(split,passageById('v21'),japanese);
+      if (!spanText.includes('不可知の故なり') || !spanText.includes('佛の境界') || spanText.includes('ヴィシャヤ')) {
+        throw Error('Japanese 21.4 included the displaced OCR gloss or lost part of the verse');
+      }
+      const first = row('v16','16.8');
+      const second = row('v16','16.9');
+      if (JSON.stringify(first.targetTokenIds[japanese]) !== JSON.stringify(second.targetTokenIds[japanese]) ||
+          !first.targetTokenIds[japanese]?.length) throw Error('Japanese 16.8–9 shared selection missing');
+    });
     await page.evaluate(()=>openResearchedDocument('kor_lee_gilsan_2021'));
     await page.locator('[data-open-library-source="kor_lee_gilsan_2021"]').click();
     assert.ok(await page.locator('#v1 .source-panel[data-source="kor_lee_gilsan_2021"]').count());
     await page.locator('#v1 .source-panel[data-source="kor_lee_gilsan_2021"]').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.resolve(root,'../inspection/qa-document-witnesses.png'),fullPage:false});
+    const notes = page.getByRole('complementary', {name:'Notes & comments'});
+    const notesTrigger = page.getByRole('button', {name:'Notes for Verse 5',exact:true});
+    const editorBefore = await page.evaluate(() => localStorage.getItem('vimsika-editor-annotations-v1'));
+    await notesTrigger.click();
+    assert.equal(await notesTrigger.getAttribute('aria-expanded'), 'true');
+    assert.match(await notes.locator('#notesContext').innerText(), /^Verse 5/);
+    await notes.getByRole('searchbox').fill('Inazu');
+    assert.equal(await notes.locator('.reader-note').count(), 5);
+    await notes.locator('.reader-note summary').first().click();
+    const firstEvidence = notes.locator('.reader-note[open]');
+    assert.match(await firstEvidence.innerText(), /draft\b/i);
+    await firstEvidence.getByRole('button',{name:'Focus in Reading'}).click();
+    assert.match(await page.locator('#v5 .reading-sentence-controls').innerText(), /Focused on 5[.]/);
+    const japanese = page.locator('#v5 .source-panel[data-source="jpn_inazu_1929"]');
+    await japanese.locator('.reading-source-note summary').click();
+    assert.match(await japanese.locator('.reading-source-note p').innerText({timeout:5000}), /Inazu 1929/);
+    const desktop = await page.evaluate(() => {
+      return {workspace:document.querySelector('.workspace').getBoundingClientRect().right,
+        panel:document.getElementById('notesPanel').getBoundingClientRect().left};
+    });
+    assert.ok(desktop.workspace <= desktop.panel + 1, 'Desktop Notes covers Reader content');
+    await notes.getByRole('button',{name:'Sources',exact:true}).click();
+    assert.ok(await notes.locator('.reader-note').count());
+    await notes.getByLabel('Passage scope').selectOption('all');
+    await notes.getByRole('searchbox').fill('Chogdub');
+    assert.match(await notes.locator('#notesContext').innerText(), /^All passages/);
+    assert.ok(await notes.locator('.reader-note').count());
+    await notes.getByRole('button',{name:'My notes',exact:true}).click();
+    await notes.getByLabel('Passage scope').selectOption('passage');
+    const memo = 'Read with Silk and Inazu.\n<citta> & vijñapti.';
+    await notes.getByRole('textbox').fill(memo);
+    await notes.getByRole('button',{name:'Close notes'}).click();
+    assert.ok(await notes.isHidden());
+    assert.equal(await notesTrigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(await notesTrigger.evaluate(button => document.activeElement === button), true);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await notesTrigger.click();
+    await notes.getByRole('button',{name:'My notes',exact:true}).click();
+    assert.equal(await notes.getByRole('textbox').inputValue(), memo);
+    await notes.getByLabel('Passage scope').selectOption('all');
+    await notes.getByRole('searchbox').fill('<citta>');
+    assert.equal(await notes.locator('.reader-note').count(), 1);
+    await notes.locator('.reader-note summary').click();
+    assert.equal(await notes.locator('.reader-note citta').count(), 0);
+    assert.equal(await notes.locator('.reader-note-body p').textContent(), memo);
+    await notes.getByRole('button',{name:'Edit note'}).click();
+    assert.equal(await notes.getByRole('textbox').inputValue(), memo);
+    assert.equal(await page.evaluate(() => localStorage.getItem('vimsika-editor-annotations-v1')), editorBefore);
+    await notes.getByRole('button',{name:'Alignment',exact:true}).click();
+    await notes.getByRole('searchbox').fill('');
+    await page.locator('#verseNav [data-verse="6"]').click();
+    assert.match(await notes.locator('#notesContext').innerText(), /^Verse 6/);
+    assert.ok(await page.locator('#v6 .reading-sentence-controls').isVisible(), 'Sidebar opens a full passage');
+    await notes.getByRole('button',{name:'My notes',exact:true}).click();
+    assert.equal(await notes.getByRole('textbox').inputValue(), '', 'Passages have separate personal notes');
+    await page.locator('#verseNav [data-verse="5"]').click();
+    assert.equal(await notes.getByRole('textbox').inputValue(), memo);
+    await page.screenshot({path:path.resolve(root,'../inspection/qa-reader-notes.png')});
+    await page.setViewportSize({width:390,height:844});
+    const mobile = await notes.boundingBox();
+    assert.ok(mobile.x === 0 && mobile.width === 390 && mobile.height < 430, 'Mobile Notes should be a compact bottom pane');
+    await notes.getByRole('textbox').press('Escape');
+    assert.ok(await notes.isHidden());
+    console.log('PASS: passage and all-passage notes, source links, safe personal drafts, focus return and mobile layout.');
     assert.deepEqual(errors,[]);
     console.log('PASS:',JSON.stringify(stats),'Reading coverage, exact Focus spans, Comparison coverage notes, word lookup and source-document navigation.');
   } finally { await browser.close(); }
