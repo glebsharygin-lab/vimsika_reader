@@ -1,4 +1,3 @@
-/* Read-only research over a selected manuscript; personal collections stay separate. */
 (function(root){
   'use strict';
   const clone=x=>JSON.parse(JSON.stringify(x));

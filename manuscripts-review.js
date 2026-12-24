@@ -1,4 +1,3 @@
-/* Explicit user actions only: opening Manuscripts never submits a private draft. */
 window.ManuscriptReviewUI=(()=>{
   'use strict';
   const sessions=new Map();let el,bridge,view;
@@ -63,7 +62,6 @@ window.ManuscriptReviewUI=(()=>{
         const problem=variantProblem(detail.proposal.draft);if(problem)throw new Error(problem);
         const result=await apiRequest('/api/manuscripts/proposals/'+detail.proposal.id+'/decision',{method:'POST',body:JSON.stringify({...fields,repositoryHead:detail.repositoryHead})});
         await detailFor(detail.proposal.id);await list(false);view.message=result.message;
-        // Do not replace or clear a user's private draft after publication.
         await bridge.refreshPublished();
       });};
     }

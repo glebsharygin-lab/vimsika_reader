@@ -53,7 +53,7 @@ independently reviewed diplomatic transcription. The diplomatic layer remains
 the earlier excerpt; normalized forms are separately derived search readings.
 
 Reproducible inputs: `pt797-opening-line-map.json`, `build_manuscript_pilot.py`,
-the user-supplied `silk_dunhuang_raw.txt`, and the original verified images.
+the Silk transcription in `silk_dunhuang_raw.txt`, and the original verified images.
 Local evidence: `inspection/pt797-line2-inspection.png` through
 `pt797-line6-inspection.png`, `pt797-surface2-line1-inspection.png`, and
 `pt797-opening-source-check.json`. Inspection files are not website assets.

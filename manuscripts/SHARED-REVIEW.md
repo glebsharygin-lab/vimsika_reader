@@ -106,7 +106,4 @@ user's normal Worker deployment before sharing those assertions. Other private
 research tools need no deployment. Source configuration and secrets are unchanged.
 Rejection/return decisions also write an audit entry to GitHub. Review commits
 use the signed-in reviewer's GitHub identity and noreply email; the proposal
-author is retained separately in the record. No assistant identity is added.
-
-For activation instructions, see the prepared release's
-`ACTIVATE_SHARED_REVIEW_0.33.0.md`. No deployment is performed by the assistant.
+author is retained separately in the record.

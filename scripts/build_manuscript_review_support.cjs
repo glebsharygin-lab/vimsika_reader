@@ -1,4 +1,3 @@
-// Prepare the small authoritative passage index and identical Worker validators.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),context=vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(root,'corpus.js'),'utf8'),context);

@@ -138,7 +138,6 @@ function integrateResearchedTranslations(corpus, supplement, tokenizer) {
         throw new Error(`Unresolved researched block: ${selection.blockId}`);
       }
       if (selection.start === undefined) return sourceBlock;
-      // The extraction manifest uses Unicode code points, not JavaScript UTF-16 offsets.
       const characters = Array.from(sourceBlock.text);
       if (!Number.isInteger(selection.start) || !Number.isInteger(selection.end)
           || selection.start < 0 || selection.end > characters.length || selection.end <= selection.start) {

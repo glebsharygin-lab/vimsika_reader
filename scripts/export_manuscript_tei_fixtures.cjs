@@ -1,4 +1,3 @@
-// Synthetic export cases are QA fixtures only; never manuscript source data.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'../inspection/tei-profile');
 const ctx=vm.createContext({window:{},URL});

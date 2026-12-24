@@ -1,4 +1,3 @@
-/* Physical manuscript records never replace corpus witnesses or token identities. */
 (function (root) {
   'use strict';
   const layers = ['diplomatic','transliteration','normalized','translation'];
@@ -125,14 +124,10 @@
       }
       if(index<0)list.push(clone(r.value));else list[index]=clone(r.value);
     }
-    // A line and its region/order changes can depend on one another. Do not
-    // expose a partially applied draft when one member needs conflict review.
     if(conflicts.length)return {data:clone(data),conflicts};
     validatePackage(copy,corpus);
     return {data:copy,conflicts};
   }
-  // Rebase only through an explicit decision for EVERY conflict. The old record
-  // and current base are kept in the exported audit trail even when set aside.
   function resolveDraft(data,draft,decisions,author,corpus,now=new Date().toISOString()) {
     check(typeof author==='string'&&author.trim(),'An editor name is required.');
     const {conflicts}=applyDraft(data,draft,corpus);
@@ -218,8 +213,6 @@
     const revisions=reviewHistory.length?`<revisionDesc>${reviewHistory.map(event=>`<change when="${esc(event.decidedAt)}" who="https://github.com/${esc(event.reviewer.login)}" type="${esc(event.decision)}">Proposal ${esc(event.proposal.id)} by ${esc(event.proposal.author.login)}, submitted ${esc(event.proposal.submittedAt)}; ${event.reviewer.id===event.proposal.author.id?'review by the author; ':''}${esc(event.note)}</change>`).join('')}</revisionDesc>`:'';
     return `<?xml version="1.0" encoding="UTF-8"?>\n<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><fileDesc><titleStmt><title>${esc(record.shelfmark)} — ${esc(data.version)}</title><editor>${esc(data.editor)}</editor></titleStmt><publicationStmt><publisher>Viṃśikā Reader</publisher><availability status="restricted"><p>Local draft export; no publication or review is implied. ${esc(record.attribution)}. ${esc(record.rights.label)} ${esc(record.rights.url)}</p></availability></publicationStmt><sourceDesc><p>${esc(record.institution)}; ${esc(record.shelfmark)}. ${esc(record.sourceUrl)}</p></sourceDesc></fileDesc>${revisions}</teiHeader><facsimile>${surfaces}</facsimile><text><body><div type="physical-lines">${physical}</div>${sections}</body><back><div type="annotations">${data.annotations.map(a=>`<note xml:id="${a.id}" type="${esc(a.type)}" target="${a.targets.map(t=>'#'+esc(t.regionId||t.lineId)).join(' ')}">${esc(a.text)}</note>`).join('')}</div>${data.annotations.some(a=>a.variant)?`<div type="variant-records">${data.annotations.filter(a=>a.variant).map(a=>`<note type="variant-record" target="#${esc(a.id)}">${esc(JSON.stringify(a.variant))}</note>`).join('')}</div>`:''}<div type="correspondence">${links?`<linkGrp type="manuscript-corpus">${links}</linkGrp>`:'<p>No passage associations recorded.</p>'}</div></back></text></TEI>`;
   }
-  // Adapter accepts simple, single-image IIIF Presentation 2/3 canvases only.
-  // Complex canvases are explicitly rejected rather than silently mispositioned.
   function iiifCanvases(manifest) {
     const list=manifest.items||manifest.sequences?.[0]?.canvases;
     check(Array.isArray(list),'Unsupported IIIF manifest.');

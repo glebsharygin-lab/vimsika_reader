@@ -1,4 +1,3 @@
-// Layout adapter for the Strasbourg digital edition (ISBN 978-2-494259-55-3).
 const FIRST_PAGE = 44;
 const LAST_PAGE = 756;
 const PDF_PAGES = 762;
@@ -60,12 +59,10 @@ export async function readVerpoorten(pdf, report = () => {}) {
     const { items } = await page.getTextContent();
     for (const [margin, right] of COLUMNS) {
       for (const row of positionedRows(items, margin, right)) {
-        // One printed headword wraps at the same left margin.
         if (pageNumber === 298 && row.atHeadingMargin && /^liams\)/u.test(row.text) && entry) {
           entry.headword += " " + row.text;
           continue;
         }
-        // These two lists are subsections of BHĀVANĀ, not headwords.
         if (row.atHeadingMargin && !/^Liste des traductions (?:françaises|anglaises)\s*:/u.test(row.text)) {
           entry = { headword: row.text, page: pageNumber, endPage: pageNumber, lines: [] };
           entries.push(entry);

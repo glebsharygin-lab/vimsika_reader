@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
+ const browser=await chromium.launch({headless:true,channel: "msedge"});
  try {
   const page=await browser.newPage({viewport:{width:1500,height:1050}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));

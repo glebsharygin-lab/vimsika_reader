@@ -18,8 +18,6 @@ const oldTokens = vm.runInContext(`(() => {
   return JSON.stringify(corpus.passages.map(p => Object.fromEntries(
     window.RESEARCHED_TRANSLATIONS.sources.map(s => [s.id,p.texts[s.id]]))));
 })()`, context);
-// All ten imports were already uploaded by the user. Phrase-only changes must
-// preserve those published token identities, including the later OCR imports.
 const publishedPlan = fs.readFileSync(path.join(root,'../inspection/witness-integration-before-alignment-20261028.js'),'utf8');
 vm.runInContext(publishedPlan.replace('window.DOCUMENT_WITNESS_INTEGRATION','window.PUBLISHED_WITNESS_PLAN'),context);
 const publishedTokens = JSON.parse(vm.runInContext(`(() => {
@@ -94,7 +92,42 @@ for (const passage of after.passages) {
 assert.deepEqual(after.passages.filter(p=>p.texts.tha_soraj_2012.status==='not-present-in-supplied-source').map(p=>p.number),[5,6,7,16,20]);
 assert.equal(after.passages.filter(p=>p.texts.kor_lee_gilsan_2021.tokens.length).length,22);
 assert.ok(after.passages[0].texts.tha_soraj_2012.tokens.length>80);
+const baseAdditions = merged.corpusPhraseMappings || [];
+for (const original of before.passages) {
+  const passage = after.passages.find(p => p.id === original.id);
+  for (const row of original.sentenceUnits) {
+    const updated = passage.sentenceUnits.find(r => r.id === row.id);
+    for (const field of ['targets','targetTokenIds','mappingMethods','targetProvenance','targetGroups','targetTexts']) {
+      for (const [sid,value] of Object.entries(row[field] || {})) {
+        assert.deepEqual(updated[field][sid], value, row.number + ' ' + sid + ' ' + field);
+      }
+    }
+  }
+}
+for (const cell of baseAdditions) {
+  const passage = after.passages.find(p => p.id === cell.passageId);
+  const row = passage.sentenceUnits.find(u => u.id === cell.unitId);
+  const common = after.alignments.find(u => u.id === row.id);
+  const ids = row.targetTokenIds[cell.sourceId];
+  assert.deepEqual(ids, common.targetTokenIds[cell.sourceId]);
+  assert.deepEqual([ids[0], ids.at(-1), ids.length], [cell.expected.first, cell.expected.last, cell.expected.count]);
+  assert.equal(row.targets[cell.sourceId], cell.expected.text);
+  assert.equal(row.targetProvenance[cell.sourceId].corpusWitnessId, cell.sourceId);
+}
+if (baseAdditions.length) {
+  const first = baseAdditions[0];
+  const prior = before.passages.find(p => p.id === first.passageId).sentenceUnits
+    .find(u => u.targetTokenIds[first.sourceId]?.length);
+  for (const bad of [{...first, expected:{...first.expected, first:'stale-id'}},
+                     {...first, unitId:prior ? prior.id : first.unitId}]) {
+    const sandbox = JSON.parse(JSON.stringify(before));
+    const testLibrary = {schemaVersion:'test-corpus-guard',corpusPhraseMappings:[first,bad]};
+    assert.throws(() => context.integrateResearchedTranslations(sandbox,testLibrary,()=>[]), /Corpus source selection/);
+    assert.equal(sandbox.passages.find(p => p.id === first.passageId).sentenceUnits
+      .find(u => u.id === first.unitId).targetTokenIds[first.sourceId],undefined);
+  }
+}
 const once = JSON.stringify(after);
 vm.runInContext('integrateResearchedTranslations(corpus, library, tokenizeEditedText)',context);
 assert.equal(JSON.stringify(context.window.CORPUS_DATA),once,'Integration must be idempotent');
-console.log(`PASS: ${sourceIds.size} integrated document witnesses, ${tokenCount} tokens, ${phraseKeys.size} phrase cells; original corpus, all published import tokens, source offsets, missing Thai passages and phrase references preserved.`);
+console.log(`PASS: ${sourceIds.size} integrated document witnesses, ${tokenCount} tokens, ${phraseKeys.size} document phrase cells and ${baseAdditions.length} additional corpus-witness cells; original corpus, all published import tokens, source offsets, missing Thai passages and phrase references preserved.`);

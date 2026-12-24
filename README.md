@@ -197,11 +197,7 @@ authorized alignment snapshot from the research workspace; these are not all
 included here. See [reproduction notes](ALIGNMENT_REPORT.md#reproduction-and-source-files).
 
 ```powershell
-& 'C:\Users\glebs\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' `
-  '.\scripts\build_trial_corpus.py' `
-  'C:\Users\glebs\OneDrive\Dokumente\Vimsika\Vimsika\texts' `
-  '.\data\corpus.json' `
-  --authorized-alignments '.\authorized-alignments.json'
+python scripts/build_trial_corpus.py texts data/corpus.json --authorized-alignments authorized-alignments.json
 ```
 
 The build also writes `data/corpus.js` and a root-level `corpus.js`. The
@@ -269,11 +265,7 @@ its URL is configured, administrators and editors can publish those drafts to
 The corpus build accepts an optional shell-native alignment export:
 
 ```powershell
-& 'C:\Users\glebs\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' `
-  '.\scripts\build_trial_corpus.py' `
-  'C:\Users\glebs\OneDrive\Dokumente\Vimsika\Vimsika\texts' `
-  '.\data\corpus.json' `
-  --authorized-alignments '.\authorized-alignments.json'
+python scripts/build_trial_corpus.py texts data/corpus.json --authorized-alignments authorized-alignments.json
 ```
 
 The explicit permission to export and reuse the DharmaNexus alignments was
@@ -300,10 +292,7 @@ publication are provided by the deployable Cloudflare Worker in
 - Editors can publish directly.
 - The administrator can publish directly and manage trusted GitHub logins.
 
-The initial administrator is configured as `glebsharygin-lab`. If the personal
-GitHub account that should administer the project has a different login, change
-`ADMIN_GITHUB_LOGIN` in `collaboration-worker/wrangler.toml` and
-`administratorLogin` in `auth-config.js`.
+The collaboration service reads the administrator login from its `ADMIN_GITHUB_LOGIN` deployment variable.
 
 Published corrections are written to `editorial-overrides.json`, not directly
 into the generated `corpus.js`. This preserves the base corpus, provides Git
@@ -334,18 +323,4 @@ explicitly and can then be annotated in `Editor` mode.
 
 ## Run the reader
 
-```powershell
-npm run dev -- --host 127.0.0.1 --port 7100
-```
-
-Open `http://localhost:7100`. The development server uses Node's standard library;
-no runtime packages are required by the static reader. For lexical and browser
-validation, install the development dependencies with `npm install`, then run
-`npm run check` and `npm run test:lexicon`.
-
-The original Python command also remains available:
-
-```powershell
-& 'C:\Users\glebs\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' `
-  -m http.server 8000
-```
+From the repository root, start a local static server with `python -m http.server 8000 --bind 127.0.0.1`. Open [http://localhost:8000](http://localhost:8000/).

@@ -80,8 +80,8 @@
         throw Error("Choose the University of Strasbourg’s complete 2025 PDF (digital ISBN 978-2-494259-55-3).");
       }
 
-      const library = await import(new URL("vendor/pdfjs-5.6.205.mjs", moduleBase));
-      library.GlobalWorkerOptions.workerSrc = new URL("vendor/pdfjs-worker-5.6.205.mjs", moduleBase).href;
+      const library = await import(new URL("pdfjs-5.6.205.mjs", moduleBase));
+      library.GlobalWorkerOptions.workerSrc = new URL("pdfjs-worker-5.6.205.mjs", moduleBase).href;
       task = library.getDocument({ data: bytes, isEvalSupported: false, useSystemFonts: false, verbosity: 0 });
       const pdf = await task.promise;
       const book = await readVerpoorten(pdf, (done, total) => {

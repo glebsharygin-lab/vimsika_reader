@@ -534,6 +534,15 @@ def load_authorized_alignments(
                 "Imported from an explicitly authorized external export.",
             ),
         }
+        provenance = alignment.get("provenance")
+        if isinstance(provenance, dict) and provenance.get("provider") == "DharmaNexus":
+            reference = provenance.get("authorizationReference")
+            if isinstance(reference, str):
+                provenance["authorizationReference"] = re.sub(
+                    r"(?<=Dharmamitra AI\)) to [^,]+(?=, 2026-06-20;)",
+                    " to the project owner",
+                    reference,
+                )
         target_token_ids = alignment.get("targetTokenIds", {})
         if not target_token_ids and alignment.get("targets"):
             target_token_ids = {}
@@ -1802,7 +1811,7 @@ def source_records() -> list[dict[str, object]]:
                 "Kitayama, chapter 4, “Vijñaptimātratā-siddhi-"
                 "viṃśatikā,” 1934, pp. 234–268."
             ),
-            "file": "User-supplied screenshots of printed pages 234–268",
+            "file": "Screenshots of printed pages 234–268",
             "rights": "cleared-research",
             "rightsLabel": "Cleared for research corpus / OCR proofing needed",
             "extraction": (

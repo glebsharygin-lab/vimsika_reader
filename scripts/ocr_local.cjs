@@ -1,4 +1,3 @@
-// Local OCR only. Models and raw results stay outside the publishable site.
 const fs=require('node:fs'), path=require('node:path');
 const {createWorker}=require('tesseract.js');
 (async()=>{

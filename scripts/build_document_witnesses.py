@@ -118,8 +118,6 @@ def korean():
             if notes:
                 break
         assert started, f'Missing Korean translation section {n}'
-    # The author's sixteen argument sections are not verse numbers. These
-    # explicit transitions follow the translated roots and their commentary.
     starts = [(1,None), (2,'【2】 이에 대해'), (3,'【3】 [바수반두:]'),
               (4,'기대 효과의 발휘는 몽정처럼.'), (5,'【4】 [대론자:]'),
               (6,'[대론자:] 그 경우 저 지옥중생들의 업들에 의해'),
@@ -151,8 +149,6 @@ def thai():
         blocks = component['blocks'][first-1:last]
         assert blocks[0]['id'] == f'tha-soraj-{first:03d}'
         text = '\n\n'.join(b['text'] for b in blocks)
-        # Freeze imported word boundaries in the manifest so browser/ICU upgrades
-        # cannot silently change the IDs of an unedited Thai witness.
         code = "const fs=require('fs'); const text=fs.readFileSync(0,'utf8'); console.log(JSON.stringify([...new Intl.Segmenter('th',{granularity:'word'}).segment(text)].filter(p=>p.isWordLike).map(p=>[p.index,p.index+p.segment.length])));"
         token_spans = json.loads(subprocess.run(['node', '-e', code], input=text,
             text=True, encoding='utf8', capture_output=True, check=True).stdout)
@@ -172,8 +168,6 @@ def chatterjee():
            'Unproofed OCR; Sanskrit excluded; scan gap in passages 2–3',
            translationStatus='scan-incomplete')
     component = documents[sid]['components'][0]
-    # The upper part of each page contains Sanskrit. Keep only the English
-    # lower section, with exact offsets back to the preserved OCR blocks.
     english_starts = [
         'In the Mahayäna', "The word, 'puyanadx'", 'The fact that persons', 'of iron ablaze',
         'do not undergo', 'The väsanä', 'to assert that', 'these two are both',
@@ -311,8 +305,6 @@ def inazu():
 
 
 def opening_phrases():
-    # Exact, semantically checked clause boundaries. These remain draft
-    # correspondences; punctuation and source wording are not rewritten.
     starts = {
         'vie_nguyen_hong': [(1,'An lập'), (2,'vì khế kinh'), (3,'Tâm ý thức'),
             (4,'trong đây'), (5,'Chỉ ngăn'), (6,'Khi nội thức'),
@@ -348,7 +340,6 @@ def romanian_roots():
         units = [u for u in passage['sentenceUnits']
                  if normalize(u['targets'].get('san_levi_1925',''))
                  and normalize(u['targets']['san_levi_1925']) in root]
-        # The source has katha without anusvara in 14.3; retain that wording.
         if passage['id'] == 'v14':
             units.insert(1, next(u for u in passage['sentenceUnits'] if u['number']=='14.3'))
         assert units, passage['id']
@@ -390,8 +381,6 @@ def curated_phrases():
         sid,verse=record['sourceId'],record['passage']
         text=mapped_text(sid,verse)
         def locate(marker):
-            # PDF line breaks can split a word. Match only whitespace flexibly,
-            # preserving exact original code-point offsets and source spelling.
             pattern=r'\s*'.join(re.escape(c) for c in marker if not c.isspace())
             matches=list(re.finditer(pattern,text))
             assert len(matches)==1,(sid,verse,marker,len(matches))
@@ -418,9 +407,6 @@ def curated_phrases():
 
 
 def relay_root_phrases():
-    # These sources explicitly distinguish verse from commentary. Their verse
-    # numbering follows Xuanzang: 4a belongs to the previous verse. Do not align
-    # that extra line to Sanskrit verse 3 or pretend that verse 4 contains it.
     raw=(ROOT/'corpus.js').read_text('utf8')
     corpus=json.loads(raw[raw.index('{'):].rstrip('\n;'))
     normalize=lambda s: re.sub(r'\s+',' ',re.sub(r'[|।॥0-9]',' ',s)).strip()
@@ -436,9 +422,9 @@ def relay_root_phrases():
             units=[int(u['number'].split('.')[1]) for u in passage['sentenceUnits']
                    if normalize(u['targets'].get('san_levi_1925',''))
                    and normalize(u['targets']['san_levi_1925']) in root]
-            if verse==14: units.insert(1,3) # katha / katham spelling in backbone
+            if verse==14: units.insert(1,3)
             if verse==4: units=[5,6,10]
-            if verse==10: units=[1,5,6] # kalpitatmana is not a separate root line here
+            if verse==10: units=[1,5,6]
             groups=[[1,3],[9]] if verse==17 else [[1],[7]] if verse==18 else [units]
             for index,(match,numbers) in enumerate(zip(matches,groups)):
                 start,end=match.span(1)
@@ -470,6 +456,8 @@ if __name__ == '__main__':
     checked_opening_phrases()
     curated_phrases()
     relay_root_phrases()
+    additions = json.loads((ROOT / 'source-witnesses/english-phrase-additions.json').read_text('utf8'))
+    plan['corpusPhraseMappings'] = additions['phraseMappings']
     validate()
     target = ROOT / 'source-witnesses/document-witness-plan.json'
     target.write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

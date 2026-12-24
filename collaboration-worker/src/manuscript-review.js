@@ -20,14 +20,10 @@ function ledger(snapshot,id) {return snapshot.editorial.manuscriptReviews?.[id]|
 function current(snapshot) {return checked(()=>review.applyPublished(snapshot.base,ledger(snapshot,snapshot.base.id),snapshot.corpus),409).data;}
 function owns(proposal,session) {if(!editors.includes(session.role)&&proposal.author.id!==session.user.id)fail(403,'This proposal belongs to another contributor.');}
 function assertLineAnchors(draft,snapshot) {
-  // The first shared-review release supports physical lines and passage links.
-  // Do not accept unverified token IDs from the browser as manuscript evidence.
   for(const r of draft.records)if(r.kind==='anchor'&&(r.value.level!=='line'||r.value.tokenIds.length))fail(400,'Shared manuscript review currently supports line-level passage anchors only.');
   core.validatePackage(snapshot.base,snapshot.corpus);
 }
 
-/** Dependencies perform the existing Worker's KV/GitHub operations; tests supply
- * isolated in-memory substitutes. No alternate authentication/backend is used. */
 export async function manuscriptRequest(request,session,env,deps) {
   if(env.MANUSCRIPT_REVIEW_ENABLED!=='true')fail(503,'Shared manuscript review has not been enabled by the site administrator.');
   if(!['contributor','editor','admin'].includes(session.role))fail(403,'Contributor access is required.');
@@ -82,8 +78,6 @@ export async function manuscriptRequest(request,session,env,deps) {
   if(body.repositoryHead!==snapshot.head)fail(409,'The repository changed since you opened the review. Refresh and compare the latest version before deciding.');
   const decided=checked(()=>review.decide(snapshot.base,history,proposal,{id:'review-'+crypto.randomUUID(),reviewer:identity(session.user),decision:body.decision,note:body.note.trim(),decidedAt:now()},snapshot.corpus),409);
   const editorial={...snapshot.editorial,manuscriptReviews:{...snapshot.editorial.manuscriptReviews,[base.id]:decided.ledger}};
-  // The immutable Git parent/head check is the transaction boundary. KV is not
-  // used as a lock and the proposal is never overwritten by a decision.
   const commit=await deps.commit(snapshot,editorial,session.user,`Manuscript review: ${body.decision} (${session.user.login})`);
   return response({status:body.decision,event:decided.event,version:decided.data.version,url:commit.url,message:'Review decision recorded. Accepted readings appear after the site updates.'});
 }

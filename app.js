@@ -287,8 +287,6 @@ function canonicalSentenceUnitId(id) {
 }
 
 function sectionTargetTexts(edit) {
-  // Older forms saved every visible field, including unresolved empty spans.
-  // Only new, explicitly edited blanks should suppress an existing alignment.
   return Object.fromEntries(Object.entries(edit.targetTexts || {}).filter(
     ([, text]) => edit.targetTextsVersion === 1 || String(text || "").trim(),
   ));
@@ -727,9 +725,6 @@ function tokensWithoutNumberLabels(tokens, text) {
   ));
 }
 
-// Locate unchanged words by unique, exact context on both sides of an edit.
-// Repeated or conflicting contexts stay unresolved instead of trusting the
-// ordinal token IDs, which change when numbering or words are inserted.
 function matchingTokenContexts(beforeTokens, beforeText, afterTokens, afterText) {
   const before = tokensWithoutNumberLabels(beforeTokens, beforeText);
   const after = tokensWithoutNumberLabels(afterTokens, afterText);
@@ -906,8 +901,6 @@ function effectiveSentenceUnits(passage) {
   const canonicalId = (id) => byId.has(id) ? id : canonicalSentenceUnitId(id);
   const hiddenUnitIds = new Set();
 
-  // Whole-witness edits retokenize the text. Numeric token IDs alone cannot
-  // identify the old words after inserted numbering or an OCR correction.
   units.forEach((unit) => {
     Object.keys(unit.targetTokenIds || {}).forEach((sourceId) => {
       if (!textEditFor(passage.id, sourceId)) return;
@@ -1008,8 +1001,6 @@ function effectiveSentenceUnits(passage) {
     Object.entries(edit.targetTexts || {}).forEach(([sourceId, text]) => {
       if (String(text || "").trim() || unit.targetTokenIds[sourceId]?.length) return;
       const ids = anchoredUnits.get(unit.id)?.targetTokenIds[sourceId] || [];
-      // Recover only otherwise orphaned anchors; never undo a move to another
-      // visible section or manufacture text missing from the supplied source.
       if (!ids.length || visible.some((other) => other.id !== unit.id &&
         other.targetTokenIds[sourceId]?.some((id) => ids.includes(id)))) return;
       unit.targetTokenIds[sourceId] = [...ids];

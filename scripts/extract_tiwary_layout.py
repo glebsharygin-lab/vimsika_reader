@@ -9,11 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-try:
-    import fitz
-except ImportError:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[4]/'.codex_deps'))
-    import fitz
+import fitz
 
 
 def extract_page(page, number):
@@ -24,8 +20,6 @@ def extract_page(page, number):
                 continue
             dx, dy = line['dir']
             slope = dy / dx if dx else 0
-            # The supplied OCR sometimes joins a left-page line to a right-page
-            # line. Classify individual spans before reconstructing baselines.
             for span in line['spans']:
                 midpoint = (span['bbox'][0] + span['bbox'][2]) / 2
                 side = 'left' if midpoint < page.rect.width * .515 else 'right'

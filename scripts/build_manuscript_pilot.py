@@ -20,7 +20,7 @@ registry={'schemaVersion':'1.0.0','manuscripts':[{
  'bibliography':[{'id':'silk2017','label':'Jonathan A. Silk, Materials Toward the Study of Vasubandhu’s Viṁśikā (II), RET 39 (2017), 342–360',
   'url':'https://openphilology.eu/publications-jonathan-silk/articles_2017a_materials.pdf'}]
 }]}
-pkg={'schemaVersion':'1.0.0','id':'bnf-pt797','version':'0.4.0-draft','editor':'Gleb Sharygin',
+pkg={'schemaVersion':'1.0.0','id':'bnf-pt797','version':'0.4.0-draft','editor':'Anonymous',
  'status':'draft','createdAt':'2026-10-28','surfaces':[],'regions':[],'lines':[],
  'anchors':[],'annotations':[],
  'scopeNote':'Three surfaces from the first two digital images; sequence follows image order. The first six physical lines have draft transliterations following Silk 2017; a continuation excerpt on the next surface completes section II K. Their joined wording matches the supplied edition, with physical extents checked against scan crops. The diplomatic layer remains a short excerpt. Remaining lines are untranscribed. Foliation, further transcription, difficult readings and reviewed correspondences remain to be established.',
@@ -28,7 +28,7 @@ pkg={'schemaVersion':'1.0.0','id':'bnf-pt797','version':'0.4.0-draft','editor':'
  'provenance':[{'id':'commons-metadata','type':'catalogue-metadata','accessed':'2026-10-28',
                 'note':'Image identifiers, dimensions and public-domain statement from Commons imageinfo API. Digital images are from the BnF substitute R 33337.'},
                {'id':'pilot-inspection','type':'image-inspection','date':'2026-10-28',
-                'note':'Line boxes drawn against the first two source images; approximate original-pixel coordinates. Short opening excerpts positioned using the scan and the existing user-supplied Silk 2017 transcription. No independent scholarly review.'},
+                'note':'Line boxes drawn against the first two source images; approximate original-pixel coordinates. Short opening excerpts positioned using the scan and the existing Silk 2017 transcription. No independent scholarly review.'},
                {'id':'opening-line-check','type':'image-inspection','date':'2026-10-28','source':'silk2017',
                 'note':'Opening transcription follows Silk 2017 p.344. The former 0.2/0.3 line-2 endpoint was found to be too late and is superseded by line-boundaries-20261029. Decorative opening strokes are not transliterated; this is not an independently reviewed edition.'},
                {'id':'bnf-pagination','type':'catalogue-metadata','accessed':'2026-10-28',
@@ -99,7 +99,7 @@ pkg['annotations'].append({'id':'pt797-pale-opening','revision':2,'type':'uncert
  'status':'draft','author':'Pilot preparation (unreviewed)','createdAt':'2026-10-28','updatedAt':'2026-10-29','provenance':['line-boundaries-20261029','silk2017']})
 pkg['annotations'].append({'id':'pt797-surface-continuation','revision':1,'type':'scholarly-note','targets':[{'lineId':'pt797-s01-l06'},{'lineId':'pt797-s02-l01'}],
  'text':'Section II K continues across these digital-image surfaces: yul dang dus nges / pa dang. This supports the local reading sequence; it does not establish an original folio label. Only the opening continuation on the second surface is transcribed here.',
- 'status':'draft','author':'Gleb Sharygin (project editor; draft preparation)','createdAt':'2026-10-29','provenance':['line-boundaries-20261029']})
+ 'status':'draft','author':'Project editor (draft preparation)','createdAt':'2026-10-29','provenance':['line-boundaries-20261029']})
 for addition in line_map.get('reportedAdditions',[]):
  line=next(l for l in pkg['lines'] if l['id']==addition['lineId']);value=line['layers']['transliteration']
  assert value['text'].count(addition['context'])==1
@@ -108,7 +108,7 @@ for addition in line_map.get('reportedAdditions',[]):
  value['marks']=[{'type':'add','start':start,'end':end,'reason':addition['source']+'. '+addition['note']}]
  pkg['annotations'].append({'id':line['id']+'-reported-addition','revision':1,'type':'correction','targets':[{'lineId':line['id']}],
   'text':addition['source']+'. '+addition['note']+' Recorded as a draft, following the supplied edition; independent palaeographic review remains pending.',
-  'status':'draft','author':'Gleb Sharygin (project editor; draft preparation)','createdAt':'2026-10-29','provenance':['silk2017','line-boundaries-20261029']})
+  'status':'draft','author':'Project editor (draft preparation)','createdAt':'2026-10-29','provenance':['silk2017','line-boundaries-20261029']})
 out=ROOT/'manuscripts';out.mkdir(exist_ok=True)
 for name,obj,var in [('registry',registry,'window.MANUSCRIPT_REGISTRY'),('bnf-pt797',pkg,'window.MANUSCRIPT_PACKAGES["bnf-pt797"]')]:
  (out/(name+'.json')).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

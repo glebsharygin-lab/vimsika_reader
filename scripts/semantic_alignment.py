@@ -82,7 +82,6 @@ def prepare_semantic_plans(passages, witness_dir):
                 if source_verse != n:
                     report.append({"sourceId": sid, "fromVerse": source_verse, "toVerse": n,
                                    "numbers": numbers, "tokens": len(selected)})
-                # Prevent formerly disjoint blocks from fusing at the boundary.
                 text += "\n\n"
             witness = by_verse[n]["texts"][sid]
             witness.update(text=text, tokens=tokens)

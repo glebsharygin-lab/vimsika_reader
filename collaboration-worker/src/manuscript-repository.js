@@ -31,8 +31,6 @@ export function manuscriptRepository(env,github,token) {
     async commit(snapshot,editorial,user,message) {
       const content=JSON.stringify(editorial,null,2)+'\n';
       if(new TextEncoder().encode(content).length>8000000)fail(413,'The review history needs an explicit archive/migration before another decision can be recorded.');
-      // Contents-SHA alone cannot detect a simultaneous manuscript-package
-      // update. Parent the commit to the complete reviewed repository snapshot.
       const parent=await github(`${repo}/git/commits/${snapshot.head}`,{token});
       const tree=await github(`${repo}/git/trees`,{method:'POST',token,body:{base_tree:parent.tree.sha,tree:[{path:env.GITHUB_EDITORIAL_PATH,mode:'100644',type:'blob',content}]}});
       const author={name:user.name||user.login,email:`${user.id}+${user.login}@users.noreply.github.com`};

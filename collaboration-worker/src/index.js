@@ -424,8 +424,6 @@ export function mergeEditorial(existing, incoming, login) {
   const current = normalizeEditorial(existing);
   const changes = normalizeEditorial(incoming);
   return {
-    // Shared manuscript decisions and other extension fields must survive an
-    // ordinary Reader publication. Only the review endpoint can change them.
     ...existing,
     schemaVersion: "0.2.0-published-editorial",
     updatedAt: new Date().toISOString(),

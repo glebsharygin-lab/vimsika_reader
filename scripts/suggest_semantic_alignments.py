@@ -44,11 +44,8 @@ def chunks(witness, occupied):
             gap_end = tokens[i+1]["start"] if i+1 < len(tokens) else len(witness["text"])
             gap = witness["text"][end:gap_end]
             sentence_end = bool(re.search(r"[.!?;。！？；।]", gap))
-            # OCR preserves abbreviated names and verse labels. Neither is a
-            # sentence boundary; keep it with its substantive clause.
             if len(current) < 4 or tokens[i]['text'].casefold() in {'etc', 'e', 'g', 'i', 'viz', 'd', 'h', 'usw', 'b', 'tzn'}:
                 sentence_end = False
-            # A model window must not silently truncate long source sentences.
             long_clause = len(current) >= 75 and bool(re.search(r"[,，:]", gap))
             if sentence_end or long_clause or len(current) >= 110 or i == run[-1]:
                 lo, hi = current[0], current[-1]
@@ -108,8 +105,6 @@ def main():
             for size in range(1,5):
                 group=rows[start:start+size]
                 if len(group)!=size:continue
-                # Readable translations provide the semantic reference, not a
-                # vector representation of unsupported Sanskrit or Tibetan.
                 fragments=[]
                 for row in group:
                     fragment=row['targets'].get('eng_silk_2016')
@@ -144,25 +139,17 @@ def main():
         for target,values in zip(targets,scores):
             ranked=np.argsort(values)[::-1]
             best=pivots[int(ranked[0])];score=float(values[ranked[0]])
-            # An overlapping group is an alternative boundary, not a different
-            # meaning. Require separation from the best disjoint interpretation.
             other=max((float(values[i]) for i,r in enumerate(pivots) if not r['indices'] & best['indices']),default=0)
             margin=score-other
             if score<args.threshold or margin<.08:continue
             if any(sid in rows[i]['targetTokenIds'] for i in best['indices']):continue
-            # Prefer the smallest equally supported group (within 0.015), while
-            # retaining genuinely fused two/three-clause translations.
             equivalent=[pivots[int(i)] for i in ranked if float(values[i])>=score-.04 and pivots[int(i)]['indices']<=best['indices']]
             if equivalent:best=min(equivalent,key=lambda r:len(r['indices']))
             proposals.append({**target,**best,'score':score,'margin':margin,'targetText':target['text']})
-        # Highest confidence first; each target word and reference unit gets
-        # at most one suggested span. Existing curated assignments are untouched.
         used_tokens=set();used_rows=set()
         for proposal in sorted(proposals,key=lambda x:x['score'],reverse=True):
             positions=set(range(proposal['lo'],proposal['hi']+1))
             if positions & used_tokens or proposal['indices'] & used_rows:continue
-            # Avoid crossing trusted local anchors; no length/position score is
-            # used, only the order supplied by already attested phrase anchors.
             crossing=False
             index={t['id']:i for i,t in enumerate(witness['tokens'])}
             for i,row in enumerate(rows):

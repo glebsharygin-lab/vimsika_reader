@@ -96,7 +96,6 @@ for name,data in expected.items():
     tree=etree.parse(str(FOLDER/(name+'.xml')),parser);validate(tree,data);trees[name]=tree
     print('PASS:',name,'TEI P5 4.12.0 + Reader export profile')
 
-# Negative cases prove the tests detect loss/corruption rather than mirror output.
 def reject(name,case,mutate):
     tree=deepcopy(trees[case]);mutate(tree)
     try:validate(tree,expected[case])

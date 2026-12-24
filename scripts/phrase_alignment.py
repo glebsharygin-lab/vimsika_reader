@@ -1,7 +1,7 @@
 """Conservative, reproducible phrase alignment from attested source anchors.
 
 Never infer cross-language correspondences from relative text length. The
-Chinese table is user-supplied evidence, not a new philological collation.
+Chinese table is source evidence, not a new philological collation.
 """
 from __future__ import annotations
 
@@ -185,9 +185,6 @@ def resolve_overlaps(rows, by_verse, report):
             index = {t["id"]: i for i, t in enumerate(witness["tokens"])}
             if not ids or any(i not in index for i in ids):
                 raise ValueError(f"Obsolete token IDs: {row['number']} {sid}")
-            # Provider token matching skips embedded editorial line labels.
-            # The stored surface already includes them: include their token IDs
-            # too, so the UI does not repeat them as unassigned text.
             positions = [index[i] for i in ids]
             span = witness["tokens"][min(positions):max(positions) + 1]
             assign(row, sid, witness, [t["id"] for t in span], row["mappingMethods"][sid])
@@ -216,7 +213,6 @@ def resolve_overlaps(rows, by_verse, report):
                 adjacent = verse_rows.index(component[-1]) - verse_rows.index(component[0]) + 1 == len(component)
                 provider = all(r["mappingMethods"][sid].startswith("dharmanexus-target:") for r in component)
                 if not identical and not (adjacent and provider):
-                    # Exact hand-picked anchors outrank older inherited links.
                     methods = [r["mappingMethods"][sid] for r in component]
                     priorities = [4 if m.startswith("explicit-semantic-") else 3 if m == "explicit-source-anchor-2026-09-08" else 2 if m in ("supplied-chinese-parallel-table", "parallel-sanskrit:character-sequence") else 1 for m in methods]
                     best = max(priorities)
@@ -239,8 +235,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
     by_verse = {p["number"]: p for p in passages}
     rows = copy.deepcopy(original)
     report = {"removedPositionalSpans": 0, "methods": {}, "unassigned": {}, "scope": "Source anchors, parallel textual matches and labelled semantic suggestions; scholarly review remains pending."}
-    # Old explicit selections had no provenance markers. Recover only the
-    # enumerated selections, never everything under an authorized row label.
     explicit_path = witness_dir / "explicit-alignments-v1-v2.json"
     explicit = json.loads(explicit_path.read_text("utf8")) if explicit_path.exists() else []
     explicit_keys = {(x["verse"], x["number"], x["sourceId"]) for x in explicit}
@@ -260,8 +254,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
         row["note"] = "Source anchors and labelled draft suggestions. Shared spans retain their full coverage; unassigned material remains available in the full witness."
         row["alignmentPolicy"] = "source-anchors-and-labelled-suggestions"
 
-    # Align related Sanskrit editions through matched characters. Mapping is
-    # independent of token spacing, compounds and Devanagari/IAST presentation.
     candidates = []
     for p in passages:
         base = p["texts"][BASE]
@@ -289,14 +281,11 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
                 if len(matched) / (hi - lo + 1) < .85:
                     continue
                 tokens = witness["tokens"][ri[lo]:ri[hi] + 1]
-                # Do not silently broaden a phrase to a partially matched word.
                 if lo and ri[lo - 1] == ri[lo]:
                     continue
                 if hi + 1 < len(ri) and ri[hi + 1] == ri[hi]:
                     continue
                 assign(row, sid, witness, [t["id"] for t in tokens], "parallel-sanskrit:character-sequence", ratio)
-            # Token candidates are exact textual correspondences between
-            # Sanskrit editions only; no proportional translation projection.
         for i, token in enumerate(base["tokens"]):
             positions = [j for j, owner in enumerate(li) if owner == i]
             if not positions:
@@ -314,8 +303,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
             if len(targets) > 1:
                 candidates.append({"id": f"candidate-{token['id']}", "verse": p["number"], "level": "token-span", "status": "machine-suggested", "confidence": "medium", "method": "exact-normalized-sanskrit-text", "label": token["text"], "note": "Matching Sanskrit text; a candidate requiring scholarly review.", "targetTokenIds": targets})
 
-    # Chinese translations are anchored through the supplied parallel table.
-    # A table cell may cover several Sanskrit units: preserve this relation.
     for cell in chinese_rows:
         p = by_verse[cell["verse"]]
         base = p["texts"][BASE]
@@ -345,8 +332,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
             tids = find_span(witness, target)
             if not tids:
                 continue
-            # A pre-existing finer explicit alignment is better than a table
-            # cell encompassing multiple clauses.
             if len(matching) > 1 and all(r.get("mappingMethods", {}).get(sid, "").startswith("explicit-") for r in matching):
                 continue
             for row in matching:
@@ -355,8 +340,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
                 if len(matching) > 1:
                     row.setdefault("targetGroups", {})[sid] = {"id": f"table-{cell['tableRow']}-{sid}", "numbers": [r["number"] for r in matching], "firstUnitId": matching[0]["id"]}
 
-    # Each additional source can provide exact phrase anchors independently
-    # of how the edition numbers or orders its root verses and commentary.
     row_lookup = {(r["verse"], r["number"]): r for r in rows}
     for path in sorted(witness_dir.glob("*/phrase-anchors.json")):
         for anchor in json.loads(path.read_text("utf8")):
@@ -398,8 +381,6 @@ def repair(passages, sources, original, witness_dir, chinese_rows, semantic_anch
     report['withheldOverlaps'] = earlier_conflicts + report['withheldOverlaps']
 
     for row in rows:
-        # The display renders token spans, so store the exact same surface.
-        # This also catches obsolete token IDs instead of silently accepting them.
         for sid, ids in list(row["targetTokenIds"].items()):
             witness = by_verse[row["verse"]]["texts"][sid]
             known = {t["id"] for t in witness["tokens"]}

@@ -135,9 +135,8 @@ remain buffered during line navigation. Shared submission remains pending.
   remain 6664 by 2592; reduced levels use Lanczos and JPEG95; no enhancement.
   Source attribution is always visible. Brightness/contrast only filter the
   display canvas and are reversible. The original image is a failure fallback.
-- Private edits are not submitted automatically. The existing Worker source
-  was located at C:/basic project/collaboration-worker. Shared manuscript
-  publication is still pending and must extend that service, not replace it.
+- Private edits are not submitted automatically. The collaboration service source is in
+  `collaboration-worker/`. Shared manuscript publication extends that service.
 
 Image-coordinate and DZI behavior use the official OpenSeadragon documentation:
 https://openseadragon.github.io/docs/OpenSeadragon.Viewport.html

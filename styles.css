@@ -2972,7 +2972,6 @@ mark {
     grid-template-columns: 1fr;
   }
 }
-/* A shared translation cell corresponds to several Sanskrit clauses. */
 .shared-span-label {
   display: block;
   font-size: .75rem;
@@ -2987,7 +2986,6 @@ mark {
 }
 .unassigned-witness-text summary { cursor: pointer; font-size: .8rem; }
 .unassigned-excerpt + .unassigned-excerpt { margin-top: 1rem; border-top: 1px dotted var(--line); padding-top: .6rem; }
-/* Per-witness provenance stays visible beside suggested phrase spans. */
 .alignment-suggestion-label {
   display: block;
   margin-bottom: .4rem;
@@ -2995,7 +2993,6 @@ mark {
   color: #825719;
 }
 
-/* Researched translations retain document order without implying phrase alignment. */
 .passage-mapping-note {
   margin: 0 0 14px;
   padding: 9px 11px;
@@ -3390,7 +3387,6 @@ mark {
 }
 
 
-/* Continuous documents stay distinct from passage-aligned parallel witnesses. */
 .reader.document-active {
   max-width: 1280px;
 }
@@ -3755,7 +3751,6 @@ mark {
   }
 }
 
-/* Manuscript workspace: physical scan, layered text and research stay distinct. */
 #summary[hidden],#annotationToggle[hidden] { display:none !important; }
 .manuscripts-active { display:block; min-width:0; }
 .ms-workspace { color:var(--ink, #302d28); font-family:var(--sans, system-ui, sans-serif); }
@@ -3839,7 +3834,6 @@ mark {
 @media(min-width:1800px) { .ms-research .ms-conflict-pair { grid-template-columns:1fr; } }
 @media(max-width:700px) { .ms-conflict-pair { grid-template-columns:1fr; } }
 
-/* Keep the scan inside its row; long transcriptions scroll independently. */
 .ms-scan { position:static; }
 @media(min-width:901px) { .ms-text { max-height:calc(100vh - 170px); overflow:auto; } }
 .ms-image { position:relative; }
@@ -3863,7 +3857,6 @@ mark {
 .ms-image-adjust input { width:100px; }
 .ms-image canvas { filter:brightness(var(--ms-brightness,1)) contrast(var(--ms-contrast,1)); }
 
-/* Verpoorten reference in the Lexicon and token inspector */
 .dictionary-reference p {
   margin: 0.4rem 0;
 }
@@ -3994,7 +3987,6 @@ mark {
 }
 
 
-/* The notes panel shares the reading area and scrolls independently. */
 :root {
   --reader-notes-width: clamp(19rem, 27vw, 24rem);
 }

@@ -9,7 +9,7 @@ const root=path.resolve(__dirname,'..'),worker=process.env.VIMSIKA_WORKER_ROOT||
  const env={MANUSCRIPT_REVIEW_ENABLED:'true',AUTH:{get:async(k,type)=>{const value=store.get(k);return type==='json'&&value?JSON.parse(value):value||null;},put:async(k,value)=>{store.set(k,value);},list:async()=>({keys:[...store.keys()].map(name=>({name})),list_complete:true})}};
  const sessions={contributor:{user:{id:11,login:'contributor',name:'Contributor'},role:'contributor'},editor:{user:{id:22,login:'editor',name:'Editor'},role:'editor'}};
  const deps={snapshot:async()=>({head,base,editorial,corpus:{passages:index.passageIds.map(id=>({id,texts:{}}))}}),commit:async(snapshot,next,user)=>{assert.equal(snapshot.head,head);assert.equal(user.id,22);editorial=next;commits++;head='head-'+(commits+1);return {url:'https://mock.invalid/commit'};}};
- const browser=await chromium.launch({headless:true,executablePath:'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
+ const browser=await chromium.launch({headless:true,channel: "msedge"});
  try{
   const page=await browser.newPage({viewport:{width:1500,height:1100}});page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/*',async route=>{
@@ -39,7 +39,6 @@ const root=path.resolve(__dirname,'..'),worker=process.env.VIMSIKA_WORKER_ROOT||
   await page.locator('#ms-shared-details > summary').click();await page.locator('#ms-shared-open').click();await page.locator('#ms-review-check').click();
   await page.waitForFunction(()=>document.querySelector('#ms-shared-content')?.textContent.includes('not enabled'));assert.equal(await page.locator('#ms-submit-review').count(),0);assert.equal(store.size,0);
   enabled=true;await page.locator('#ms-review-check').click();await page.waitForSelector('#ms-submit-review');
-  // A structured variant must not reach an older service lacking its validator.
   await page.evaluate(()=>window.ManuscriptReviewUI.mount(document.querySelector('#ms-shared-content'),{id:'bnf-pt797',draft:()=>({records:[{value:{variant:{category:'synthetic-test'}}}]}),blocked:()=>'',download:()=>{}}));
   assert.equal(await page.locator('#ms-submit-review button').isDisabled(),true);assert.equal(store.size,0);
   variants=true;await page.locator('#ms-review-check').click();await page.waitForFunction(()=>!document.querySelector('#ms-submit-review button')?.disabled);
@@ -54,7 +53,6 @@ const root=path.resolve(__dirname,'..'),worker=process.env.VIMSIKA_WORKER_ROOT||
   role='editor';await page.evaluate(()=>{state.auth.user={id:22,login:'editor'};state.auth.role='editor';renderReader();});await page.waitForSelector('#ms-shared-details');
   await page.locator('#ms-shared-details > summary').click();await page.locator('#ms-review-check').click();await page.locator(`[data-ms-proposal="${id}"]`).click();await page.waitForSelector('#ms-review-decision');
   await page.locator('#ms-review-decision [name="decision"]').selectOption('accepted');await page.locator('#ms-review-decision [name="note"]').fill('QA reviewer compared the complete proposal.');
-  // A change anywhere in the repository invalidates the review snapshot.
   head='head-intervening';await page.locator('#ms-review-decision button').click();
   await page.waitForFunction(()=>document.querySelector('#ms-shared-content')?.textContent.includes('repository changed'));assert.equal(commits,0);assert.equal(await page.locator('#ms-review-decision [name="note"]').inputValue(),'QA reviewer compared the complete proposal.');
   await page.locator(`[data-ms-proposal="${id}"]`).click();await page.waitForFunction(()=>!document.querySelector('#ms-review-decision button')?.disabled);

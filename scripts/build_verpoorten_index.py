@@ -59,7 +59,6 @@ def key(text):
 
 
 def headings(page):
-    # Body lines start 7pt to the right of the heading in each column.
     body = [char for char in page.chars if 40 < char["top"] < 761]
     for margin, stop in [(56.7, 300), (315.7, 552)]:
         column = [char for char in body if margin - 0.5 < char["x0"] < stop]
@@ -68,7 +67,6 @@ def headings(page):
             if abs(first - margin) > 0.5:
                 continue
             heading = extract_text(line, x_tolerance=1.7).strip()
-            # Omit editorial cross-references and abbreviated suffix groups.
             lemma = re.split(r"[/,;]|\s+\(", heading, maxsplit=1)[0].strip()
             if lemma.isupper() and re.fullmatch(r"[A-ZĀĪŪṚṜḶḸṄÑṬḌṆŚṢṂṀḤ√‐‑ -]+", lemma):
                 yield unicodedata.normalize("NFC", lemma.lower())

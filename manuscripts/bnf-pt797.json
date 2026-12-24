@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "id": "bnf-pt797",
   "version": "0.4.0-draft",
-  "editor": "Gleb Sharygin",
+  "editor": "Anonymous",
   "status": "draft",
   "createdAt": "2026-10-28",
   "surfaces": [
@@ -1155,7 +1155,7 @@
       ],
       "text": "Section II K continues across these digital-image surfaces: yul dang dus nges / pa dang. This supports the local reading sequence; it does not establish an original folio label. Only the opening continuation on the second surface is transcribed here.",
       "status": "draft",
-      "author": "Gleb Sharygin (project editor; draft preparation)",
+      "author": "Project editor (draft preparation)",
       "createdAt": "2026-10-29",
       "provenance": [
         "line-boundaries-20261029"
@@ -1172,7 +1172,7 @@
       ],
       "text": "Silk 2017 p.358, note II D. Silk reports the Tibetan da of cad as added below the line, after the string-hole interruption. The transliteration marks the final d; this is a reported scribal addition, not a supplied restoration. Recorded as a draft, following the supplied edition; independent palaeographic review remains pending.",
       "status": "draft",
-      "author": "Gleb Sharygin (project editor; draft preparation)",
+      "author": "Project editor (draft preparation)",
       "createdAt": "2026-10-29",
       "provenance": [
         "silk2017",
@@ -1190,7 +1190,7 @@
       ],
       "text": "Silk 2017 p.358, note II H. Silk reports dang in skra dang as added below the line. The transliteration retains the addition in reading order; its scribal hand has not been independently identified. Recorded as a draft, following the supplied edition; independent palaeographic review remains pending.",
       "status": "draft",
-      "author": "Gleb Sharygin (project editor; draft preparation)",
+      "author": "Project editor (draft preparation)",
       "createdAt": "2026-10-29",
       "provenance": [
         "silk2017",
@@ -1211,7 +1211,7 @@
       "id": "pilot-inspection",
       "type": "image-inspection",
       "date": "2026-10-28",
-      "note": "Line boxes drawn against the first two source images; approximate original-pixel coordinates. Short opening excerpts positioned using the scan and the existing user-supplied Silk 2017 transcription. No independent scholarly review."
+      "note": "Line boxes drawn against the first two source images; approximate original-pixel coordinates. Short opening excerpts positioned using the scan and the existing Silk 2017 transcription. No independent scholarly review."
     },
     {
       "id": "opening-line-check",

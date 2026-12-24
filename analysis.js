@@ -131,7 +131,6 @@ function verpoortenTokenReference(sourceId, surface, resolved) {
   const glossaryLemma = glossaryFormsForEntry(resolved.glossary || {}).some(
     (form) => verpoortenKey(form) === verpoortenKey(matchedForm),
   ) ? resolved.glossary.lemma : "";
-  // The corpus glossary groups cittamātra under citta, but Verpoorten has its own entry.
   const compoundLemma = /^cittamātra[ṃm]$/u.test(verpoortenKey(surface)) ? "cittamātra" : "";
   const candidates = [resolved.editorial?.lemma, compoundLemma, surface, glossaryLemma, matchedForm].filter(Boolean);
   const native = window.VIMSIKA_VERPOORTEN.exact(candidates);
@@ -249,7 +248,6 @@ function lexicalPartsFor(form, language) {
 
 function glossaryFormsForEntry(entry) {
   const forms = [...(entry.forms || [])];
-  // Slashes in a lemma often separate alternatives, not an attested phrase.
   if (entry.lemma && !entry.lemma.includes("/")) forms.unshift(entry.lemma);
   return [...new Set(forms.filter(Boolean))];
 }

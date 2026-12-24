@@ -25,7 +25,6 @@ const unsafe=core.clone(stale);unsafe.records[0].value.regionIds=['no-such-regio
 assert.throws(()=>core.resolveDraft(base,unsafe,choices,'Test editor',corpus),/different surface/);
 const roundtripArchive=core.mergeDrafts(core.emptyDraft(base),archived,base,corpus);
 assert.equal(JSON.stringify(roundtripArchive.resolutions),JSON.stringify(archived.resolutions));
-// The 0.31 pilot was uploaded by the user: compare its actual physical identities.
 const priorContext={window:{}};vm.createContext(priorContext);
 vm.runInContext(fs.readFileSync(path.join(root,'../UPLOAD_0.31.0_PILOT/manuscripts/bnf-pt797.js'),'utf8'),priorContext);
 const prior=JSON.parse(JSON.stringify(priorContext.window.MANUSCRIPT_PACKAGES['bnf-pt797']));

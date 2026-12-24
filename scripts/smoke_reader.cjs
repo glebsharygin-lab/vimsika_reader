@@ -5,7 +5,7 @@ let browser;
 async function main() {
   browser = await chromium.launch({
     headless: true,
-    executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    channel: "msedge",
   });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
   await page.route("**/auth-config.js*", (route) =>

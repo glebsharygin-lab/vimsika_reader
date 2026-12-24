@@ -66,7 +66,7 @@ before clearing browser data. Browser storage and export are not authentication.
 Structured-variant submission requires `manuscriptVariants: "1.0.0"` from the review
 service, advertised only when manuscript review is enabled. An older service can
 still review its supported draft records; structured variants remain private until
-the user deploys the updated Worker. No deployment is performed by the assistant.
+the updated Worker is deployed.
 
 Validation: `validate_manuscript_research.cjs`, `smoke_manuscript_research.cjs`,
 the existing manuscript/review tests, and five schema/profile TEI fixtures. Browser

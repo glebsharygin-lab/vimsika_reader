@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
-  const browser = await chromium.launch({headless:true,executablePath:'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
+  const browser = await chromium.launch({headless:true,channel: "msedge"});
   try {
     const page=await browser.newPage({viewport:{width:1500,height:1000}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));

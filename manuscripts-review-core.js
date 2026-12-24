@@ -1,4 +1,3 @@
-/* Shared browser/Worker review contract. Image and corpus records stay separate. */
 (function(root) {
   'use strict';
   const core=root.ManuscriptCore;
@@ -19,7 +18,6 @@
   function proposalChanges(base,proposal,corpus) {
     validateProposal(proposal,base);
     const result=core.applyDraft(base,proposal.draft,corpus);
-    // A published revision is assigned by the review contract, never the client.
     for(const r of proposal.draft.records)check(r.value.revision===r.baseRevision+1,'Proposed record revision must follow its base revision.');
     return {...result,changes:proposal.draft.records.map(r=>({kind:r.kind,targetId:r.targetId,before:clone(base[collections[r.kind]].find(x=>x.id===r.targetId)||null),after:clone(r.value)}))};
   }
@@ -27,8 +25,6 @@
     const draft=clone(event.proposal.draft);
     for(const r of draft.records) {
       const stamp={eventId:event.id,author:clone(event.proposal.author),reviewer:clone(event.reviewer),submittedAt:event.proposal.submittedAt,decidedAt:event.decidedAt,selfReview:event.reviewer.id===event.proposal.author.id};
-      // Free-text authors, histories and marks remain evidence supplied by the
-      // contributor. Only this separate publication stamp is authenticated.
       r.value.publication=stamp;
       r.value.revision=r.baseRevision+1;
       if(r.kind!=='region')r.value.status=r.kind==='line'&&Object.values(r.value.layers).every(v=>v==null)?'untranscribed':'published';

@@ -7,8 +7,6 @@ import {manuscriptRequest} from '../src/manuscript-review.js';
 import {manuscriptRepository} from '../src/manuscript-repository.js';
 import worker,{mergeEditorial} from '../src/index.js';
 
-// In a checkout the site is the repository root; local staged releases can
-// supply a separate root. No authentication settings are read by these tests.
 const site=process.env.VIMSIKA_SITE_ROOT?pathToFileURL(path.resolve(process.env.VIMSIKA_SITE_ROOT)+path.sep):new URL('../../',import.meta.url);
 const read=name=>JSON.parse(fs.readFileSync(new URL(name,site),'utf8'));
 const original=read('manuscripts/bnf-pt797.json'),index=read('manuscripts/corpus-anchors.json');

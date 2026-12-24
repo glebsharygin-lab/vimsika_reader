@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const {chromium}=require('playwright');const root=path.resolve(__dirname,'..');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'});
+ const browser=await chromium.launch({headless:true,channel: "msedge"});
  try {
   const page=await browser.newPage({viewport:{width:1550,height:1050}}),errors=[],images=[],requests=[],originals=[];
   page.on('pageerror',error=>errors.push(error.message));
@@ -175,7 +175,6 @@ const {chromium}=require('playwright');const root=path.resolve(__dirname,'..');
   await page.locator('[data-ms-passage="v1"]').click();await page.waitForSelector('#v1');
   assert.ok(await page.locator('#v1 [data-view-manuscript]').count());
   await page.locator('#v1 [data-view-manuscript]').click();await page.waitForSelector('#ms-surface');
-  // Simulate a private draft saved against the already-published 0.31 pilot.
   const stale=JSON.parse(JSON.stringify(saved));stale.baseVersion='0.1.0-draft';
   stale.records.find(r=>r.kind==='line').baseRevision=1;
   await page.evaluate(value=>localStorage.setItem('vimsika-manuscript-draft-v1:bnf-pt797',JSON.stringify(value)),stale);
@@ -184,7 +183,6 @@ const {chromium}=require('playwright');const root=path.resolve(__dirname,'..');
   assert.ok(!(await page.locator('#ms-lines').innerText()).includes('Draft སེམས་'));
   await page.locator('#ms-edit').click();assert.equal(await page.locator('#ms-draft-form').count(),0);
   for(const r of stale.records)await page.locator(`#ms-conflict-form select[name="${r.id}"]`).selectOption(r.kind==='annotation'?'base':'draft');
-  // Comparing the scan must preserve choices already made in the review form.
   await page.locator('[data-ms-review-line]').first().click();
   assert.equal(await page.locator(`#ms-conflict-form select[name="${stale.records[0].id}"]`).inputValue(),'draft');
   await page.screenshot({path:path.join(root,'../inspection/qa-manuscripts-conflict-review.png'),fullPage:true});
