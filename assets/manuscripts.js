@@ -22,10 +22,10 @@ window.Manuscripts = (() => {
     return assetPromises.get(url);
   }
   async function load(id) {
-    await Promise.all([loadScript('manuscripts-core.js?v=0.36.0-draft'),loadScript('manuscripts/registry.js?v=0.36.0-draft')]);
+    await Promise.all([loadScript('assets/manuscripts-core.js?v=0.36.0-draft'),loadScript('manuscripts/registry.js?v=0.36.0-draft')]);
     core=window.ManuscriptCore;registry=window.MANUSCRIPT_REGISTRY;
-    await loadScript('manuscripts-research.js?v=0.36.0-draft');
-    await loadScript('manuscripts-review-core.js?v=0.36.0-draft');
+    await loadScript('assets/manuscripts-research.js?v=0.36.0-draft');
+    await loadScript('assets/manuscripts-review-core.js?v=0.36.0-draft');
     record=registry.manuscripts.find(r=>r.id===id)||registry.manuscripts[0];m.id=record.id;
     if(!basePackages.has(m.id)) {
       if(!/^manuscripts\/[a-z0-9-]+\.js$/.test(record.package))throw new Error('Invalid manuscript package location.');
@@ -254,7 +254,7 @@ window.Manuscripts = (() => {
         <section class="ms-text" aria-label="Manuscript text"><div class="ms-layer-tabs" role="group" aria-label="Textual layer">${core.layers.map(layer=>`<button data-ms-layer="${layer}" aria-pressed="${layer===m.layer}">${layer[0].toUpperCase()+layer.slice(1)}</button>`).join('')}</div><label class="ms-search">Search this layer and notes<input id="ms-search" type="search" value="${a(m.query)}" placeholder="Search this surface"></label><div id="ms-lines">${renderText()}</div>${editorHTML()}</section>
         <aside class="ms-research" aria-label="Manuscript research"><h4>Research</h4>${researchHTML()}<div class="ms-export"><button id="ms-export">Export private draft</button><label class="ms-import">Import draft<input id="ms-import" type="file" accept=".json,application/json"></label><button id="ms-tei">Export TEI</button>${storageProblem&&rawDrafts.has(m.id)?'<button id="ms-export-raw">Export saved draft unchanged</button>':''}</div></aside></div></section>`;
       bind(container);
-      await loadScript('vendor/openseadragon-6.1.1.min.js');if(turn!==generation||state.view!=='manuscripts')return;
+      await loadScript('assets/vendor/openseadragon-6.1.1.min.js');if(turn!==generation||state.view!=='manuscripts')return;
       let imageFallback=false;
       const tileSource=surface.image.type==='dzi'?{Image:{xmlns:'http://schemas.microsoft.com/deepzoom/2008',Url:surface.image.tilesUrl,Format:surface.image.format,Overlap:surface.image.overlap,TileSize:surface.image.tileSize,Size:{Width:surface.width,Height:surface.height}}}:surface.image.type==='iiif'?surface.image.url:{type:'image',url:surface.image.url,buildPyramid:false};
       viewer=OpenSeadragon({id:'ms-image',showNavigationControl:false,showNavigator:false,drawer:'canvas',
@@ -384,7 +384,7 @@ window.Manuscripts = (() => {
         }});
       if(window.ManuscriptReviewUI)mount();
       else shared.querySelector('#ms-shared-open').onclick=async()=>{
-        try{await loadScript('manuscripts-review.js?v=0.36.0-draft');if(shared.isConnected)mount();}catch(error){message(error.message);}
+        try{await loadScript('assets/manuscripts-review.js?v=0.36.0-draft');if(shared.isConnected)mount();}catch(error){message(error.message);}
       };
     }
     container.querySelectorAll('[data-ms-line]').forEach(b=>b.onclick=()=>selectLine(b.dataset.msLine));
